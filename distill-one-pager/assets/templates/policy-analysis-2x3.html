@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REPLACE_WITH_TITLE</title>
+  <link rel="stylesheet" href="onepager.css">
+  <style>
+    .policy-canvas{--body-size:22px;--small-size:18px;--section-size:36px;--title-size:50px}
+    .policy-canvas .header{min-height:150px;padding:18px 24px;grid-template-columns:minmax(0,1fr) 360px}
+    .policy-board{min-height:0;display:grid;grid-template-rows:1.2fr .72fr .9fr .78fr;gap:12px}
+    .policy-top{min-height:0;display:grid;grid-template-columns:.92fr 1fr 1.18fr;gap:12px}
+    .policy-middle{min-height:0;display:grid;grid-template-columns:.92fr 1.38fr;gap:12px}
+    .policy-bottom{min-height:0;display:grid;grid-template-columns:1.5fr .82fr .8fr;gap:12px}
+    .policy-board .module{padding:12px 14px}
+    .policy-board .module-heading{font-size:var(--section-size);margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+    .policy-board .number{width:38px;height:38px;font-size:24px}
+    .policy-board p,.policy-board li{font-size:var(--body-size);line-height:1.28}
+    .policy-board .conclusion{font-size:var(--small-size);padding:6px 8px;margin-top:7px}
+    .tier-stack,.check-stack{display:grid;gap:6px}
+    .tier-row,.check-row{padding:7px 8px;border-radius:7px;background:var(--soft-blue);font-size:var(--body-size);line-height:1.2}
+    .tier-row{display:grid;grid-template-columns:120px 1fr;gap:8px}.tier-row b{color:var(--navy)}
+    .compact-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .compact-compare>div{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .compact-compare h3{margin:0 0 5px;font-size:26px}.compact-compare ul{margin:0;padding-left:1em}
+    .compact-compare .money{background:var(--soft-orange)}.compact-compare .money h3{color:var(--orange)}
+    .compact-compare .power{background:var(--soft-green)}.compact-compare .power h3{color:var(--green)}
+    .process-line{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .process-line>div{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .process-line b{display:block;margin-bottom:4px;color:var(--navy);font-size:25px}.process-line span{font-size:22px;line-height:1.25}
+    .decision-list{display:grid;gap:6px}.decision-row{padding:7px 9px;border-radius:7px;background:var(--soft-blue);font-size:22px;font-weight:750}
+    .question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.question-grid>div{padding:8px;border:1px solid var(--line);border-radius:8px;text-align:center}
+    .question-grid b{display:block;color:var(--navy);font-size:23px}.question-grid span{font-size:20px;line-height:1.2}
+    .small-panel{min-width:0;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+    .small-panel h3{margin:0 0 7px;color:var(--navy);font-size:26px}.small-panel p,.small-panel li{font-size:21px;line-height:1.26}
+    .small-panel ol,.small-panel ul{margin:0;padding-left:1.2em}.small-panel li+li{margin-top:4px}
+    .case-lines{display:grid;gap:5px}.case-lines>div{display:grid;grid-template-columns:92px 1fr;gap:7px;align-items:start}
+    .case-lines b{padding:4px;border-radius:5px;background:var(--soft-blue);color:var(--navy);text-align:center}
+  </style>
+</head>
+<body>
+  <main class="canvas policy-canvas" data-profile="portrait">
+    <header class="header">
+      <div>
+        <div class="eyebrow">REPLACE_WITH_CATEGORY</div>
+        <h1>REPLACE_WITH_TITLE</h1>
+        <p class="subtitle" data-body-copy>REPLACE_WITH_ONE_SENTENCE_TAKEAWAY</p>
+      </div>
+      <div class="memory-box" data-body-copy>REPLACE_WITH_CORE_FORMULA</div>
+    </header>
+
+    <!-- Use this topology only when the material really contains level, participants, tools, process, closure and impact. -->
+    <section class="policy-board" data-name="policy-board">
+      <div class="policy-top">
+        <article class="module" data-name="level">
+          <h2 class="module-heading" data-no-runt><span class="number" data-global-step="1">1</span>REPLACE_WITH_LEVEL_QUESTION</h2>
+          <div class="tier-stack" data-body-copy>
+            <div class="tier-row"><b>REPLACE_WITH_LEVEL</b><span>REPLACE_WITH_MEANING</span></div>
+            <div class="tier-row"><b>REPLACE_WITH_LEVEL</b><span>REPLACE_WITH_MEANING</span></div>
+            <div class="tier-row"><b>REPLACE_WITH_LEVEL</b><span>REPLACE_WITH_MEANING</span></div>
+          </div>
+          <div class="conclusion">REPLACE_WITH_LEVEL_JUDGMENT</div>
+        </article>
+
+        <article class="module" data-name="participants">
+          <h2 class="module-heading" data-no-runt><span class="number" data-global-step="2">2</span>REPLACE_WITH_PARTICIPANT_QUESTION</h2>
+          <div class="check-stack" data-body-copy>
+            <div class="check-row">REPLACE_WITH_OBSERVATION</div>
+            <div class="check-row">REPLACE_WITH_OBSERVATION</div>
+            <div class="check-row">REPLACE_WITH_OBSERVATION</div>
+          </div>
+          <div class="conclusion">REPLACE_WITH_COORDINATION_JUDGMENT</div>
+        </article>
+
+        <article class="module" data-name="tools">
+          <h2 class="module-heading" data-no-runt><span class="number" data-global-step="3">3</span>REPLACE_WITH_TOOL_COMPARISON</h2>
+          <div class="compact-compare" data-body-copy>
+            <div class="money"><h3>REPLACE_WITH_RESOURCE_SIDE</h3><ul><li>REPLACE_WITH_SIGNAL</li><li>REPLACE_WITH_SIGNAL</li><li>REPLACE_WITH_SIGNAL</li></ul></div>
+            <div class="power"><h3>REPLACE_WITH_RULE_SIDE</h3><ul><li>REPLACE_WITH_SIGNAL</li><li>REPLACE_WITH_SIGNAL</li><li>REPLACE_WITH_SIGNAL</li></ul></div>
+          </div>
+          <div class="conclusion orange">REPLACE_WITH_CLOSURE_QUESTION</div>
+        </article>
+      </div>
+
+      <article class="module" data-name="process">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="4">4</span>REPLACE_WITH_PROCESS_QUESTION</h2>
+        <div class="process-line" data-body-copy>
+          <div><b>REPLACE_WITH_NODE</b><span>REPLACE_WITH_EVIDENCE</span></div>
+          <div><b>REPLACE_WITH_NODE</b><span>REPLACE_WITH_EVIDENCE</span></div>
+          <div><b>REPLACE_WITH_NODE</b><span>REPLACE_WITH_EVIDENCE</span></div>
+          <div><b>REPLACE_WITH_NODE</b><span>REPLACE_WITH_EVIDENCE</span></div>
+        </div>
+        <div class="conclusion purple">REPLACE_WITH_PROCESS_JUDGMENT</div>
+      </article>
+
+      <div class="policy-middle">
+        <article class="module" data-name="closure">
+          <h2 class="module-heading" data-no-runt><span class="number" data-global-step="5">5</span>REPLACE_WITH_CLOSURE_QUESTION</h2>
+          <div class="decision-list" data-body-copy>
+            <div class="decision-row">REPLACE_WITH_POSITIVE_BRANCH</div>
+            <div class="decision-row">REPLACE_WITH_INCOMPLETE_BRANCH</div>
+            <div class="decision-row">REPLACE_WITH_VALIDATION_SIGNAL</div>
+          </div>
+          <div class="conclusion green">REPLACE_WITH_CLOSURE_JUDGMENT</div>
+        </article>
+        <article class="module" data-name="impact">
+          <h2 class="module-heading" data-no-runt><span class="number" data-global-step="6">6</span>REPLACE_WITH_MACRO_QUESTION</h2>
+          <div class="question-grid" data-body-copy>
+            <div><b>REPLACE_WITH_QUESTION</b><span>REPLACE_WITH_EVIDENCE</span></div>
+            <div><b>REPLACE_WITH_QUESTION</b><span>REPLACE_WITH_EVIDENCE</span></div>
+            <div><b>REPLACE_WITH_QUESTION</b><span>REPLACE_WITH_EVIDENCE</span></div>
+          </div>
+          <div class="conclusion">REPLACE_WITH_IMPACT_JUDGMENT</div>
+        </article>
+      </div>
+
+      <div class="policy-bottom">
+        <section class="small-panel" data-name="case" data-body-copy>
+          <h3>REPLACE_WITH_REAL_CASE</h3>
+          <div class="case-lines"><div><b>REPLACE_WITH_DATE</b><span>REPLACE_WITH_EVENT</span></div><div><b>REPLACE_WITH_DATE</b><span>REPLACE_WITH_EVENT</span></div><div><b>REPLACE_WITH_DATE</b><span>REPLACE_WITH_EVENT</span></div></div>
+          <p><strong>REPLACE_WITH_CASE_READING</strong></p>
+        </section>
+        <section class="small-panel" data-name="method" data-body-copy><h3>REPLACE_WITH_METHOD</h3><ol><li>REPLACE_WITH_STEP</li><li>REPLACE_WITH_STEP</li><li>REPLACE_WITH_STEP</li><li>REPLACE_WITH_STEP</li></ol></section>
+        <section class="small-panel" data-name="tools-and-boundary" data-body-copy><h3>REPLACE_WITH_TOOLS_OR_WARNINGS</h3><ul><li>REPLACE_WITH_TOOL</li><li>REPLACE_WITH_TOOL</li><li>REPLACE_WITH_WARNING</li></ul></section>
+      </div>
+    </section>
+
+    <footer class="footer"><strong>REPLACE_WITH_FINAL_MEMORY_SENTENCE</strong></footer>
+  </main>
+
+  <script id="content-manifest" type="application/json">
+    {"required":["REPLACE_WITH_REQUIRED_PHRASE_1","REPLACE_WITH_REQUIRED_PHRASE_2"]}
+  </script>
+  <script>
+    function runDiagnostics(){
+      const root=document.documentElement;const canvas=document.querySelector('.canvas');
+      const boxes=[...document.querySelectorAll('.canvas,.header,.policy-board,.module,.small-panel,.footer')];
+      const overflowing=boxes.filter(el=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1);
+      const textNodes=[...document.querySelectorAll('[data-body-copy],[data-body-copy] *,.module p,.module li')].filter(el=>el.getClientRects().length>0&&el.textContent.trim()&&![...el.children].some(child=>child.textContent.trim()));
+      const sizes=textNodes.map(el=>parseFloat(getComputedStyle(el).fontSize)).filter(Number.isFinite);const rect=canvas.getBoundingClientRect();
+      root.dataset.qaReady='true';root.dataset.overflowCount=String(overflowing.length);root.dataset.overflowList=overflowing.map(el=>el.getAttribute('data-name')||el.className||el.tagName).join(' | ');root.dataset.overflowMetrics=overflowing.map(el=>`${el.getAttribute('data-name')||el.className||el.tagName}:${el.clientWidth}x${el.clientHeight}/${el.scrollWidth}x${el.scrollHeight}`).join(' | ');root.dataset.minBodyFontPx=sizes.length?String(Math.min(...sizes)):'0';
+      const atomics=[...document.querySelectorAll('[data-atomic],.atomic')];const wrappedAtomics=atomics.filter(el=>{const range=document.createRange();range.selectNodeContents(el);const lines=new Set([...range.getClientRects()].filter(r=>r.width&&r.height).map(r=>Math.round(r.top)));return lines.size>1||getComputedStyle(el).whiteSpace!=='nowrap'});
+      function lineLengths(el){const lines=new Map(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let node=walker.nextNode();node;node=walker.nextNode()){if(node.parentElement?.closest('[data-global-step],.ico'))continue;for(let i=0;i<node.data.length;i+=1){if(/\s/.test(node.data[i]))continue;const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+1);const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;const key=Math.round(r.top);lines.set(key,(lines.get(key)||0)+1)}}return[...lines.entries()].sort((a,b)=>a[0]-b[0]).map(([,count])=>count)}
+      const runtLines=[...document.querySelectorAll('[data-no-runt]')].filter(el=>{const lengths=lineLengths(el);return lengths.length>1&&lengths[lengths.length-1]<=1});root.dataset.atomicWrapCount=String(wrappedAtomics.length);root.dataset.atomicWrapList=wrappedAtomics.map(el=>el.textContent.trim().slice(0,24)).join(' | ');root.dataset.runtLineCount=String(runtLines.length);root.dataset.runtLineList=runtLines.map(el=>el.textContent.trim().slice(0,24)).join(' | ');
+      root.dataset.canvasWidth=String(Math.round(rect.width));root.dataset.canvasHeight=String(Math.round(rect.height));
+    }
+    runDiagnostics();window.addEventListener('load',runDiagnostics);
+  </script>
+</body>
+</html>

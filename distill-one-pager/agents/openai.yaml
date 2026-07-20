@@ -1,0 +1,4 @@
+interface:
+  display_name: "长文一页纸"
+  short_description: "将复杂长文提炼为完整文字版与高密度竖版一页明白图"
+  default_prompt: "使用 $distill-one-pager 将这份长文提炼为一页纸文本和一张高密度竖版一页明白图。"

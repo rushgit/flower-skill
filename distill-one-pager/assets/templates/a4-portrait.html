@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REPLACE_WITH_TITLE</title>
+  <link rel="stylesheet" href="onepager.css">
+</head>
+<body>
+  <main class="canvas" data-profile="a4">
+    <header class="header">
+      <div>
+        <div class="eyebrow">REPLACE_WITH_CATEGORY</div>
+        <h1>REPLACE_WITH_TITLE</h1>
+        <p class="subtitle" data-body-copy>REPLACE_WITH_ONE_SENTENCE_TAKEAWAY</p>
+      </div>
+      <div class="memory-box" data-body-copy>REPLACE_WITH_MEMORY_ANCHOR</div>
+    </header>
+
+    <!-- Rebuild this grid for A4. Do not stretch a finished 9:16 layout. -->
+    <section class="content-grid three-columns" data-name="content-grid">
+      <article class="module span-3" data-name="module-1">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="1">1</span>REPLACE_WITH_PRIMARY_MODULE</h2>
+        <p data-body-copy>REPLACE_WITH_PRIMARY_CONTENT</p>
+        <div class="conclusion">REPLACE_WITH_MODULE_CONCLUSION</div>
+      </article>
+
+      <article class="module" data-name="module-2">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="2">2</span>REPLACE_WITH_MODULE</h2>
+        <ul data-body-copy>
+          <li>REPLACE_WITH_EVIDENCE</li>
+          <li>REPLACE_WITH_CONDITION</li>
+        </ul>
+      </article>
+
+      <article class="module" data-name="module-3">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="3">3</span>REPLACE_WITH_MODULE</h2>
+        <p data-body-copy>REPLACE_WITH_CONTENT</p>
+      </article>
+
+      <article class="module risk" data-name="module-4">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="4">4</span>REPLACE_WITH_RISK_OR_BOUNDARY</h2>
+        <p data-body-copy>REPLACE_WITH_RISK_CONTENT</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <strong>REPLACE_WITH_FINAL_MEMORY_SENTENCE</strong>
+    </footer>
+  </main>
+
+  <script id="content-manifest" type="application/json">
+    {"required":["REPLACE_WITH_REQUIRED_PHRASE_1","REPLACE_WITH_REQUIRED_PHRASE_2"]}
+  </script>
+  <script>
+    function runDiagnostics() {
+      const root = document.documentElement;
+      const canvas = document.querySelector('.canvas');
+      const boxes = [...document.querySelectorAll('.canvas, .header, .content-grid, .module, .footer')];
+      const overflowing = boxes.filter(el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+      const textNodes = [...document.querySelectorAll('[data-body-copy], [data-body-copy] *, .module p, .module li')]
+        .filter(el => el.getClientRects().length > 0 && el.textContent.trim() && ![...el.children].some(child => child.textContent.trim()));
+      const sizes = textNodes.map(el => parseFloat(getComputedStyle(el).fontSize)).filter(Number.isFinite);
+      const atomics = [...document.querySelectorAll('[data-atomic], .atomic')];
+      const wrappedAtomics = atomics.filter(el => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const lines = new Set([...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => Math.round(rect.top)));
+        return lines.size > 1 || getComputedStyle(el).whiteSpace !== 'nowrap';
+      });
+      function lineLengths(el) {
+        const lines = new Map();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement?.closest('[data-global-step], .ico')) continue;
+          for (let i = 0; i < node.data.length; i += 1) {
+            if (/\s/.test(node.data[i])) continue;
+            const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1);
+            const rect = range.getBoundingClientRect(); if (!rect.width || !rect.height) continue;
+            const key = Math.round(rect.top); lines.set(key, (lines.get(key) || 0) + 1);
+          }
+        }
+        return [...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, count]) => count);
+      }
+      const runtLines = [...document.querySelectorAll('[data-no-runt]')].filter(el => {
+        const lengths = lineLengths(el); return lengths.length > 1 && lengths[lengths.length - 1] <= 1;
+      });
+      const rect = canvas.getBoundingClientRect();
+      root.dataset.qaReady = 'true';
+      root.dataset.overflowCount = String(overflowing.length);
+      root.dataset.overflowList = overflowing.map(el => el.getAttribute('data-name') || el.className || el.tagName).join(' | ');
+      root.dataset.overflowMetrics = overflowing.map(el => `${el.getAttribute('data-name') || el.className || el.tagName}:${el.clientWidth}x${el.clientHeight}/${el.scrollWidth}x${el.scrollHeight}`).join(' | ');
+      root.dataset.minBodyFontPx = sizes.length ? String(Math.min(...sizes)) : '0';
+      root.dataset.atomicWrapCount = String(wrappedAtomics.length);
+      root.dataset.atomicWrapList = wrappedAtomics.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.runtLineCount = String(runtLines.length);
+      root.dataset.runtLineList = runtLines.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.canvasWidth = String(Math.round(rect.width));
+      root.dataset.canvasHeight = String(Math.round(rect.height));
+    }
+    runDiagnostics();
+    window.addEventListener('load', runDiagnostics);
+  </script>
+</body>
+</html>
