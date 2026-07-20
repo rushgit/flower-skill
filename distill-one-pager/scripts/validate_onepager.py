@@ -248,6 +248,16 @@ def main() -> int:
             f"{detail or 'unnamed'}"
         )
 
+    distorted_text = root_data(dom, "distorted-text-count")
+    if distorted_text is None:
+        warnings.append("HTML diagnostics did not report distorted text transform count")
+    elif int(float(distorted_text)) > 0:
+        detail = root_data(dom, "distorted-text-list")
+        issues.append(
+            f"DOM reports {distorted_text} text element(s) with non-uniform or mirrored "
+            f"transforms: {detail or 'unnamed'}"
+        )
+
     canvas_width = root_data(dom, "canvas-width")
     canvas_height = root_data(dom, "canvas-height")
     expected_width, expected_height = profile["size"]

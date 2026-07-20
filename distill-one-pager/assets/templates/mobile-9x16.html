@@ -79,6 +79,20 @@
       const runtLines = [...document.querySelectorAll('[data-no-runt]')].filter(el => {
         const lengths = lineLengths(el); return lengths.length > 1 && lengths[lengths.length - 1] <= 1;
       });
+      function hasDistortingTransform(el) {
+        for (let node = el; node && node !== canvas.parentElement; node = node.parentElement) {
+          const value = getComputedStyle(node).transform;
+          if (!value || value === 'none') continue;
+          const matrix = new DOMMatrixReadOnly(value);
+          const scaleX = Math.hypot(matrix.a, matrix.b);
+          const scaleY = Math.hypot(matrix.c, matrix.d);
+          const mirrored = matrix.a * matrix.d - matrix.b * matrix.c < 0;
+          if (Math.abs(scaleX - scaleY) > 0.01 || mirrored) return true;
+        }
+        return false;
+      }
+      const distortedText = [...document.querySelectorAll('h1, h2, h3, p, li, [data-body-copy], [data-no-runt], .conclusion, .section-chip')]
+        .filter(el => el.getClientRects().length > 0 && el.textContent.trim() && hasDistortingTransform(el));
       const rect = canvas.getBoundingClientRect();
       root.dataset.qaReady = 'true';
       root.dataset.overflowCount = String(overflowing.length);
@@ -89,6 +103,8 @@
       root.dataset.atomicWrapList = wrappedAtomics.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
       root.dataset.runtLineCount = String(runtLines.length);
       root.dataset.runtLineList = runtLines.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.distortedTextCount = String(distortedText.length);
+      root.dataset.distortedTextList = distortedText.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
       root.dataset.canvasWidth = String(Math.round(rect.width));
       root.dataset.canvasHeight = String(Math.round(rect.height));
     }
