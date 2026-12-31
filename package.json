@@ -1,0 +1,31 @@
+{
+  "name": "flower-skill",
+  "version": "0.2.0",
+  "description": "Verifiable AI skills for Codex and Claude Code: distill documents, read papers, and onboard into repositories with fact-checked deliverables.",
+  "license": "MIT",
+  "files": [
+    "skills"
+  ],
+  "keywords": [
+    "agent-skill",
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "ai-agents",
+    "skills",
+    "paper-card",
+    "repo-onboarding-map",
+    "distill-one-pager"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rushgit/flower-skill.git"
+  },
+  "homepage": "https://github.com/rushgit/flower-skill#readme",
+  "bugs": {
+    "url": "https://github.com/rushgit/flower-skill/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

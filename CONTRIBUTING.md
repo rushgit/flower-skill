@@ -17,9 +17,9 @@
 提交前在仓库根目录运行：
 
 ```bash
-python3 -m py_compile paper-card/scripts/*.py repo-onboarding-map/scripts/*.py distill-one-pager/scripts/*.py
-python3 paper-card/scripts/validate_paper_card.py paper-card/examples/demo-paper-card.md --source paper-card/examples/demo-source.txt --claims paper-card/examples/demo-paper-card.claims.json
-python3 repo-onboarding-map/scripts/validate_repo_map.py repo-onboarding-map/examples/demo-repo-map.md --facts repo-onboarding-map/examples/demo-facts.json
+python3 -m py_compile skills/paper-card/scripts/*.py skills/repo-onboarding-map/scripts/*.py skills/distill-one-pager/scripts/*.py
+python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
+python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
 ```
 
 PR 描述里请写清：解决什么问题、改了哪些文件、上面命令的输出结果。

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Distill & Share",
+      "description": "Turn long documents into a one-page brief and a shareable infographic.",
+      "skills": [
+        "distill-one-pager"
+      ]
+    },
+    {
+      "title": "Read & Decide",
+      "description": "Verifiable paper reading cards and repository onboarding maps, shipped with fact packs.",
+      "skills": [
+        "paper-card",
+        "repo-onboarding-map"
+      ]
+    }
+  ]
+}

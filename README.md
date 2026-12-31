@@ -12,9 +12,9 @@
 
 | Skill | 用途 | 输入 | 输出 |
 | --- | --- | --- | --- |
-| [`distill-one-pager`](./distill-one-pager/) | 将复杂长文提炼为一页纸文本和一张信息图 | URL、PDF、DOCX、Markdown、TXT 或长段文本 | 一页纸 Markdown 母稿 + 高密度 PNG |
-| [`paper-card`](./paper-card/) | 将论文精读为八栏精读卡与数字出处回查表 | 论文 PDF、arXiv/DOI 链接或长文本 | 八栏 Markdown 精读卡 + claims.json 回查表 |
-| [`repo-onboarding-map`](./repo-onboarding-map/) | 将代码仓库转成可核验的上手地图与首个 PR 路线 | 公开 GitHub URL 或本地仓库路径 | 七栏 Markdown 上手地图 + facts.json 事实包 |
+| [`distill-one-pager`](./skills/distill-one-pager/) | 将复杂长文提炼为一页纸文本和一张信息图 | URL、PDF、DOCX、Markdown、TXT 或长段文本 | 一页纸 Markdown 母稿 + 高密度 PNG |
+| [`paper-card`](./skills/paper-card/) | 将论文精读为八栏精读卡与数字出处回查表 | 论文 PDF、arXiv/DOI 链接或长文本 | 八栏 Markdown 精读卡 + claims.json 回查表 |
+| [`repo-onboarding-map`](./skills/repo-onboarding-map/) | 将代码仓库转成可核验的上手地图与首个 PR 路线 | 公开 GitHub URL 或本地仓库路径 | 七栏 Markdown 上手地图 + facts.json 事实包 |
 
 后续新增的 Skill 会继续收录在这里。
 
@@ -42,7 +42,7 @@
 
 以《毛选》第4卷《党委会的工作方法》为例：
 
-![《党委会的工作方法》一页纸质量参考示例](./distill-one-pager/assets/examples/policy-analysis-reference.jpg)
+![《党委会的工作方法》一页纸质量参考示例](./skills/distill-one-pager/assets/examples/policy-analysis-reference.jpg)
 
 
 
@@ -56,7 +56,7 @@
 关键约束：卡片里的每个数字必须能在原文文本中回查，「主要结果」的每个数字必须在回查表里有出处；`局限与边界` 必须分开标注【作者自述】与【读者判断】；`三点追问` 禁止"可以进一步研究"这类空话。校验：
 
 ```bash
-python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json
+python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json
 ```
 
 用户明确要投屏时，可把「主张带 → 证据链三列 → 最弱一环 + 三点追问」写成 Markdown 大纲或 Mermaid 流程图贴进幻灯片；这不是默认交付物，也不生成 PNG。
@@ -67,34 +67,57 @@ python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt
 
 ```bash
 # 1) 采集仓库事实（facts.json 是正式交付物，不只是校验器输入）
-python3 repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
+python3 skills/repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
 
 # 2) 校验地图
-python3 repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
+python3 skills/repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
 ```
 
-关键约束：所有路径必须真实存在；所有命令必须能从前缀匹配到 facts.commands；热点改动次数必须与 facts 一致；有 TODO 时必须引用真实的 `路径:行号`。自带示例：[`repo-onboarding-map/examples/demo-repo-map.md`](./repo-onboarding-map/examples/demo-repo-map.md)。用户明确要贴 wiki / README 时，可在「入口与数据流」栏内嵌 Mermaid 拓扑；不生成 PNG。
+关键约束：所有路径必须真实存在；所有命令必须能从前缀匹配到 facts.commands；热点改动次数必须与 facts 一致；有 TODO 时必须引用真实的 `路径:行号`。自带示例：[`skills/repo-onboarding-map/examples/demo-repo-map.md`](./skills/repo-onboarding-map/examples/demo-repo-map.md)。用户明确要贴 wiki / README 时，可在「入口与数据流」栏内嵌 Mermaid 拓扑；不生成 PNG。
 
 ## 如何使用
 
-克隆或下载本仓库后，在仓库根目录执行对应命令。
+### 一条命令安装（推荐）
 
-### Claude Code
+通过 [skills.sh](https://skills.sh) 的 CLI 从本仓库安装全部 Skill：
 
 ```bash
-mkdir -p "$HOME/.claude/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.claude/skills/"
+npx skills add rushgit/flower-skill
 ```
 
-### OpenCode
+只装某一个、或指定目标工具：
 
 ```bash
-mkdir -p "$HOME/.config/opencode/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.config/opencode/skills/"
+npx skills add rushgit/flower-skill --skill paper-card -a codex
+npx skills add rushgit/flower-skill --skill paper-card -a claude-code
 ```
 
-### Codex
+也可以通过 npm 安装后同步（包名 `flower-skill`）：
 
 ```bash
-mkdir -p "$HOME/.agents/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.agents/skills/"
+npm install flower-skill && npx skills sync -y
+```
+
+### 手动拷贝
+
+三个 Skill 都位于仓库的 `skills/` 目录下。克隆或下载本仓库后，在仓库根目录执行对应命令。
+
+**Claude Code**
+
+```bash
+mkdir -p "$HOME/.claude/skills" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map "$HOME/.claude/skills/"
+```
+
+**OpenCode**
+
+```bash
+mkdir -p "$HOME/.config/opencode/skills" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map "$HOME/.config/opencode/skills/"
+```
+
+**Codex**
+
+```bash
+mkdir -p "$HOME/.agents/skills" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map "$HOME/.agents/skills/"
 ```
 
 如果安装后没有立即出现，请重新启动对应工具。

@@ -455,6 +455,10 @@ def detect_todos(repo: Path, files: list[str]) -> list[dict]:
             m = TODO_RE.search(segment)
             if not m:
                 continue
+            # Skip documentation labels such as "TODO/FIXME：..." or "TODO*" not followed by a task
+            tail = segment[m.start() + len(m.group(1)): m.start() + len(m.group(1)) + 3]
+            if tail.startswith(("/", "*")):
+                continue
             body = re.sub(r"\s+", " ", m.group(2)).strip(" :：-*")
             if not body:
                 continue
@@ -467,7 +471,7 @@ def detect_todos(repo: Path, files: list[str]) -> list[dict]:
     return todos
 
 
-def git_info(repo: Path, days: int) -> dict:
+def git_info(repo: Path, days: int, files: set[str] | None = None) -> dict:
     info = {
         "commit": "", "branch": "", "remote_url": "", "last_commit_date": "",
         "window_days": days, "window_commits": 0, "hot_files": [],
@@ -489,7 +493,7 @@ def git_info(repo: Path, days: int) -> dict:
                 continue
             if line.startswith("__C__"):
                 line = line[5:].strip()
-            if line and not line.startswith("."):
+            if line and not line.startswith(".") and (files is None or line in files):
                 counts[line] += 1
         info["window_commits"] = commits
         info["hot_files"] = [
@@ -513,7 +517,7 @@ def analyze(repo: Path, days: int) -> dict:
     entry_points = detect_entry_points(files, extra_entry, script_entries, pkg)
     docs = [f for f in files if Path(f).name.lower() in ("readme.md", "readme.rst", "readme.txt", "contributing.md", "changelog.md", "license", "license.md") or f.lower().startswith("docs/")]
     todos = detect_todos(repo, files)
-    git = git_info(repo, days)
+    git = git_info(repo, days, set(files))
 
     manifests = []
     for f in files:

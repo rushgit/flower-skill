@@ -14,6 +14,8 @@
 
 - README 收录三个 Skill，安装命令改为同时安装三个目录，补充显式调用与自然语言调用示例；
 - paper-card 与 repo-onboarding-map 采用纯文本 + 事实包交付，产物可回查、可被下一个 Agent 消费；
+- 三个 Skill 统一移入 `skills/` 目录，以适配 `npx skills add rushgit/flower-skill` 与 npm 包分发；
+- 新增 `package.json`（`flower-skill`，`agent-skill` 关键词）与 `skills.sh.json` 分组配置；
 
 ## [0.1.0] - 2026-07-20
 
