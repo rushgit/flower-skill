@@ -1,57 +1,58 @@
 # 上手地图：flower-skill
 
 - 仓库：https://github.com/rushgit/flower-skill
-- commit：112e3e01e239
+- commit：68567dbd9bf0
 - 生成日期：2026-12-31
 - License：MIT
 - 主语言：Python
 
 ## 一句话
 
-三个 AI Skill 的合集，把长文、论文和陌生仓库转成可校验的文本、事实包与一页纸交付物，面向用 Codex / Claude Code 的开发者。
+三个面向 Codex / Claude Code 的文本型 Skill 合集：把长文、论文与陌生仓库转成可回查的交付物。
 
 ## 模块地图
 
 | 路径 | 职责 | 关键文件 |
 | --- | --- | --- |
-| `distill-one-pager` | 将长文、政策与方法论提炼为一页纸 Markdown 和竖版 PNG | `distill-one-pager/SKILL.md`、`distill-one-pager/scripts/validate_onepager.py` |
-| `paper-card` | 将论文转成八栏精读卡与事实回查表 JSON | `paper-card/SKILL.md`、`paper-card/scripts/validate_paper_card.py` |
-| `repo-onboarding-map` | 将代码仓库转成七栏上手地图与 3–5 步首个 PR 路线 | `repo-onboarding-map/SKILL.md`、`repo-onboarding-map/scripts/validate_repo_map.py` |
+| `skills/distill-one-pager` | 把长文压成一页纸母稿并渲染竖版 PNG，是唯一出图的 Skill | `skills/distill-one-pager/SKILL.md`、`skills/distill-one-pager/scripts/render_onepager.py` |
+| `skills/paper-card` | 把论文读成八栏精读卡与数字回查表，只交付文本 | `skills/paper-card/SKILL.md`、`skills/paper-card/scripts/validate_paper_card.py` |
+| `skills/repo-onboarding-map` | 先采集事实包再写七栏上手地图，产物可被下一个 Agent 消费 | `skills/repo-onboarding-map/SKILL.md`、`skills/repo-onboarding-map/scripts/analyze_repo.py` |
 
 ## 运行与测试
 
 ```bash
-python3 repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
-python3 repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
-python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json
-python3 distill-one-pager/scripts/validate_onepager.py
+python3 skills/repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
+python3 skills/repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
+npx skills add rushgit/flower-skill
 ```
 
-未检测到自动化测试命令，三个 skill 的硬门禁由各自 `validate_*.py` 承担。
+仓库没有自动化测试（测试文件 0 个），三个 `validate_*.py` 是硬门禁；CI 配置 1 个，在每次 push 与 PR 上跑 demo 校验和 `npm pack` 干跑。
 
 ## 入口与数据流
 
-三个 skill 彼此独立、无共享构建。`repo-onboarding-map/scripts/analyze_repo.py` 先把仓库扫成 `facts.json`（正式交付物），再由 `validate_repo_map.py` 回查七栏地图；`paper-card/scripts/validate_paper_card.py` 把卡片数字逐项回查原文，并用 `<slug>.claims.json` 定位出处；`distill-one-pager/scripts/validate_onepager.py` 校验一页纸尺寸与溢出。只有 `distill-one-pager` 是传播型、产出位图；另外两个是纯文本与结构化数据交付，各自不带模板与渲染脚本。
+三个 Skill 各自独立，没有共享运行时。`skills/repo-onboarding-map/scripts/analyze_repo.py` 是唯一带采集步骤的入口：先扫出 `facts.json`，再由 `validate_repo_map.py` 逐项回查地图；`skills/paper-card/scripts/validate_paper_card.py` 用回查表把卡片数字钉回原文与页码；`skills/distill-one-pager/scripts/render_onepager.py` 是唯一的出图链路，其余两个只交付 Markdown 与 JSON。
 
 ## 最近热点
 
-近 365 天共 4 次提交，改动最多的文件如下（近 90 天无提交）：
+近 365 天共 9 次提交，改动集中在根目录文档与分发配置，最近的动作是把 Skill 搬进 `skills/` 并接上分发包：
 
 | 文件 | 改动次数 |
 | --- | --- |
-| `distill-one-pager/SKILL.md` | 3 |
-| `distill-one-pager/references/quality-gates.md` | 3 |
-| `distill-one-pager/agents/openai.yaml` | 2 |
+| `README.md` | 4 |
+| `CHANGELOG.md` | 3 |
+| `CONTRIBUTING.md` | 3 |
+| `package.json` | 1 |
+| `skills.sh.json` | 1 |
 
 ## 新手首个 PR 路线
 
-未检测到可认领的 TODO，以下路线以阅读、跑校验和补用例为主。
+未检测到 TODO，下面从文档与校验链条入手，不编造待修缺陷。
 
-1. 读 `README.md` 与 `distill-one-pager/SKILL.md`，理解“事实母稿 + 回查表／事实包 + 校验脚本”的三段式交付。
-2. 跑一遍“运行与测试”里的 `validate_repo_map.py` 与 `validate_paper_card.py` 示例，确认两条校验链都能 PASS。
-3. 按 `repo-onboarding-map/references/quality-gates.md` 第 3 节，为路径或命令回查补一条反向用例并写明预期报错。
-4. 对照 `paper-card/references/quality-gates.md` 检查改动，并同步更新 `README.md` 的 Skills 表格。
+1. 读 `README.md` 的“如何使用”和 `CONTRIBUTING.md`，弄清 `skills/` 目录布局与分发约定。
+2. 照 `skills/repo-onboarding-map/references/quality-gates.md` 跑一遍示例校验，确认 `demo-repo-map.md` 与 `demo-facts.json` 能 PASS。
+3. 给 `skills/repo-onboarding-map/scripts/validate_repo_map.py` 的某条硬门禁补一个反向用例，写进同一份 quality-gates 的“反例”清单并注明预期报错。
+4. 用 `npx skills add rushgit/flower-skill` 实测一次安装，把目录或元数据上不顺的地方记成一条 issue。
 
 ## 维护者注记
 
-当前测试文件 0 个、CI 配置 0 个，三个校验脚本是唯一门禁；近 365 天只有 4 次提交，热点前 10 全部落在 `distill-one-pager`。TODO 为 0，且缺少 `CONTRIBUTING.md`，外部贡献者没有入口说明。【判断】先把校验脚本接进 CI、补贡献指南并做真实分发，比继续增加 skill 更能改善审核信号。
+43 个文件里 35 个在 `skills/` 下，仓库自身测试文件 0 个，CI 只有 1 个工作流（跑 demo 校验加 `npm pack` 干跑）。热点前三全是根目录文档，说明最近在补申请材料而不是加 Skill。TODO 为 0，下一步的信号不在代码里，而在外部使用证据：安装量、issue 与 PR 评审。

@@ -126,9 +126,43 @@ def resolve_repo(target: str) -> tuple[Path, tempfile.TemporaryDirectory | None]
     return dest, tmp
 
 
+def git_visible_files(repo: Path) -> list[str] | None:
+    """List tracked plus untracked-but-not-ignored files.
+
+    Facts must describe the repository, not whatever local artifacts happen to sit
+    in the working directory (runs/, outputs/, editor data). When git is available
+    we ask git for its own view; .gitignore globs like `*.miora` are honoured too.
+    """
+    if not (repo / ".git").exists():
+        return None
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=str(repo), capture_output=True, text=True, timeout=60, check=False,
+        )
+    except Exception:
+        return None
+    if out.returncode != 0:
+        return None
+    files: list[str] = []
+    for entry in out.stdout.split("\0"):
+        p = entry.strip()
+        if not p or not (repo / p).is_file():
+            continue
+        if set(p.split("/")[:-1]) & IGNORE_DIRS:
+            continue
+        files.append(p.replace(os.sep, "/"))
+    return sorted(set(files))
+
+
 def walk_files(repo: Path) -> tuple[list[str], list[str]]:
     files: list[str] = []
     dirs: list[str] = []
+    git_files = git_visible_files(repo)
+    if git_files is not None:
+        files = git_files
+        dirs = sorted({"/".join(f.split("/")[: i]) for f in files for i in range(1, f.count("/") + 1)})
+        return files, dirs
     for root, dirnames, filenames in os.walk(repo):
         dirnames[:] = sorted(d for d in dirnames if d not in IGNORE_DIRS)
         rel_root = os.path.relpath(root, repo)
@@ -185,13 +219,12 @@ def detect_languages(files: list[str]) -> tuple[str, list[dict]]:
     return (langs[0]["name"] if langs else "未识别"), langs
 
 
-def top_level(repo: Path) -> list[str]:
-    entries = []
-    for child in sorted(repo.iterdir(), key=lambda p: p.name):
-        if child.name in IGNORE_DIRS:
-            continue
-        entries.append(child.name + ("/" if child.is_dir() else ""))
-    return entries
+def top_level(files: list[str]) -> list[str]:
+    entries = set()
+    for f in files:
+        head, _, rest = f.partition("/")
+        entries.add(head + "/" if rest else head)
+    return sorted(entries)
 
 
 def parse_package_json(repo: Path, commands: list[str], entry_points: list[str]) -> dict:
@@ -551,7 +584,7 @@ def analyze(repo: Path, days: int) -> dict:
             "primary_language": primary_lang,
             "languages": languages,
             "file_count": len(files),
-            "top_level": top_level(repo),
+            "top_level": top_level(files),
             "directories": dirs_info,
         },
         "manifests": manifests,

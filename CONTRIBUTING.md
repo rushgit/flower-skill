@@ -4,7 +4,7 @@
 
 ## 新增或修改 Skill 的最低要求
 
-每个 Skill 放在仓库根目录的独立目录中，并保持自包含：
+每个 Skill 放在 `skills/` 下的独立目录中，并保持自包含：
 
 - `SKILL.md`：YAML frontmatter（`name`、`description`）写明触发场景；正文以“如何完成任务”的方法为主，交付契约与格式放在次要位置；
 - `agents/openai.yaml`：Codex / OpenAI 使用的显示名与默认提示词；
@@ -20,6 +20,7 @@
 python3 -m py_compile skills/paper-card/scripts/*.py skills/repo-onboarding-map/scripts/*.py skills/distill-one-pager/scripts/*.py
 python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
 python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
+npm pack --dry-run
 ```
 
 PR 描述里请写清：解决什么问题、改了哪些文件、上面命令的输出结果。
@@ -28,4 +29,4 @@ PR 描述里请写清：解决什么问题、改了哪些文件、上面命令�
 
 - Commit message 用祈使句说明改动，例如 `paper-card: tighten evidence chain checks`；
 - 一个 PR 只做一件事；新增 Skill 请同时更新 `README.md` 的 Skills 表格与 `CHANGELOG.md`；
-- 不要提交 `outputs/`、`runs/` 或 `.workbuddy/` 下的运行产物。
+- 不要提交 `outputs/`、`runs/` 或 `.workbuddy/` 下的运行产物，也不要提交 `__pycache__/`。

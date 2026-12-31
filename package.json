@@ -1,10 +1,12 @@
 {
   "name": "flower-skill",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Verifiable AI skills for Codex and Claude Code: distill documents, read papers, and onboard into repositories with fact-checked deliverables.",
   "license": "MIT",
   "files": [
-    "skills"
+    "skills",
+    "!**/__pycache__",
+    "!**/*.pyc"
   ],
   "keywords": [
     "agent-skill",
