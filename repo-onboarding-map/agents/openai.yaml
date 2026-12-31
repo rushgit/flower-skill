@@ -1,0 +1,4 @@
+interface:
+  display_name: "仓库上手地图"
+  short_description: "把一个 GitHub 仓库变成可核验的事实包与上手地图：模块、命令、入口、热点与首个 PR 路线"
+  default_prompt: "使用 $repo-onboarding-map 分析这个仓库，先运行 analyze_repo.py 采集事实，再输出七栏 Markdown 上手地图与 facts.json 事实包；所有路径、命令、热点次数必须可回查，并完成校验。不生成图片。"

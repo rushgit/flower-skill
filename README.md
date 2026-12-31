@@ -11,8 +11,12 @@
 | Skill | 用途 | 输入 | 输出 |
 | --- | --- | --- | --- |
 | [`distill-one-pager`](./distill-one-pager/) | 将复杂长文提炼为一页纸文本和一张信息图 | URL、PDF、DOCX、Markdown、TXT 或长段文本 | 一页纸 Markdown 母稿 + 高密度 PNG |
+| [`paper-card`](./paper-card/) | 将论文精读为八栏精读卡与数字出处回查表 | 论文 PDF、arXiv/DOI 链接或长文本 | 八栏 Markdown 精读卡 + claims.json 回查表 |
+| [`repo-onboarding-map`](./repo-onboarding-map/) | 将代码仓库转成可核验的上手地图与首个 PR 路线 | 公开 GitHub URL 或本地仓库路径 | 七栏 Markdown 上手地图 + facts.json 事实包 |
 
 后续新增的 Skill 会继续收录在这里。
+
+三个 Skill 的分野不是输入不同，而是**读者看完之后要做什么**：`distill-one-pager` 是传播型，下游动作是转发与投屏，所以 PNG 就是产品；`paper-card` 是判读型，`repo-onboarding-map` 是执行型，下游动作是翻回原文、粘贴命令、点开路径，所以产物必须可回查、可复制、可被下一个 Agent 消费——**这两个不产出图片**。若确需展示，只提供 Markdown 大纲／Mermaid 拓扑这样的文本派生层。
 
 
 
@@ -40,6 +44,35 @@
 
 
 
+## paper-card
+
+`paper-card` 把一篇论文变成一份**八栏精读卡**和一份**事实回查表**。它服务的读者任务是：判断这篇论文该不该信、值不值得复现，被质疑时能立刻翻回原文，而不是转发一张图。
+
+- `<slug>-paper-card.md`：八栏主交付 —— 一句话 / 问题与动机 / 方法 / 数据与实验 / 主要结果 / 局限与边界 / 可复现性 / 三点追问；
+- `<slug>.claims.json`：把关键数字与专名钉回页码、小节、图表号，含 `value` / `where` / `used_in`。
+
+关键约束：卡片里的每个数字必须能在原文文本中回查，「主要结果」的每个数字必须在回查表里有出处；`局限与边界` 必须分开标注【作者自述】与【读者判断】；`三点追问` 禁止"可以进一步研究"这类空话。校验：
+
+```bash
+python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json
+```
+
+用户明确要投屏时，可把「主张带 → 证据链三列 → 最弱一环 + 三点追问」写成 Markdown 大纲或 Mermaid 流程图贴进幻灯片；这不是默认交付物，也不生成 PNG。
+
+## repo-onboarding-map
+
+`repo-onboarding-map` 把任意代码仓库变成一份**七栏上手地图**和一个**可二次消费的事实包**：一句话定位、模块地图、真实可跑的命令、入口与数据流、近期热点、3–5 步首个 PR 路线与维护者注记。它先采集事实再写作，避免"看起来合理"的路径、命令与改动次数。
+
+```bash
+# 1) 采集仓库事实（facts.json 是正式交付物，不只是校验器输入）
+python3 repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
+
+# 2) 校验地图
+python3 repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
+```
+
+关键约束：所有路径必须真实存在；所有命令必须能从前缀匹配到 facts.commands；热点改动次数必须与 facts 一致；有 TODO 时必须引用真实的 `路径:行号`。自带示例：[`repo-onboarding-map/examples/demo-repo-map.md`](./repo-onboarding-map/examples/demo-repo-map.md)。用户明确要贴 wiki / README 时，可在「入口与数据流」栏内嵌 Mermaid 拓扑；不生成 PNG。
+
 ## 如何使用
 
 克隆或下载本仓库后，在仓库根目录执行对应命令。
@@ -47,19 +80,19 @@
 ### Claude Code
 
 ```bash
-mkdir -p "$HOME/.claude/skills" && cp -R distill-one-pager "$HOME/.claude/skills/"
+mkdir -p "$HOME/.claude/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.claude/skills/"
 ```
 
 ### OpenCode
 
 ```bash
-mkdir -p "$HOME/.config/opencode/skills" && cp -R distill-one-pager "$HOME/.config/opencode/skills/"
+mkdir -p "$HOME/.config/opencode/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.config/opencode/skills/"
 ```
 
 ### Codex
 
 ```bash
-mkdir -p "$HOME/.agents/skills" && cp -R distill-one-pager "$HOME/.agents/skills/"
+mkdir -p "$HOME/.agents/skills" && cp -R distill-one-pager paper-card repo-onboarding-map "$HOME/.agents/skills/"
 ```
 
 如果安装后没有立即出现，请重新启动对应工具。
@@ -76,12 +109,16 @@ Claude Code：
 
 ```text
 /distill-one-pager 将这份政策文件提炼为一页明白纸
+/paper-card 精读这篇论文并生成八栏精读卡
+/repo-onboarding-map 帮我梳理这个仓库并找出第一个可提 PR 的着手点
 ```
 
 Codex / OpenCode：
 
 ```text
 使用 $distill-one-pager 将这份政策文件提炼为一页明白纸
+使用 $paper-card 精读这篇论文并生成八栏精读卡
+使用 $repo-onboarding-map 梳理这个仓库，输出七栏上手地图
 ```
 
 

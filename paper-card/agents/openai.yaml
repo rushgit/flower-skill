@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文精读卡"
+  short_description: "把一篇论文压成八栏精读卡与事实回查表，数字逐项可回查原文"
+  default_prompt: "使用 $paper-card 精读这篇论文，输出八栏 Markdown 精读卡和事实回查表 JSON；每个数字必须能在原文中回查并定位到页码或图表号，局限与边界区分作者自述与读者判断，最后完成校验。不生成图片。"

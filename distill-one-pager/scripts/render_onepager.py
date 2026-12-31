@@ -79,6 +79,7 @@ def main() -> int:
         command = [
             browser,
             "--headless",
+            "--no-sandbox",
             "--disable-gpu",
             "--hide-scrollbars",
             "--allow-file-access-from-files",

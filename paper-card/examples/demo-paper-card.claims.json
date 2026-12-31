@@ -1,0 +1,25 @@
+{
+  "schema": "paper-card-claims/1",
+  "paper": "arXiv:2601.00001 — Sparse Prompt Tuning for Low-Resource Segmentation（示例）",
+  "source_sha256": "a1b2c3d4e5f6",
+  "claims": [
+    {
+      "value": "5-shot 在 PASCAL-5i 上 mIoU 62.3 → 71.8，相对提升 15.2%",
+      "where": "§4 主表 1，5-shot 行",
+      "quote": "62.3 → 71.8 (15.2% relative)",
+      "used_in": "主要结果"
+    },
+    {
+      "value": "1-shot PASCAL-5i mIoU 48.6",
+      "where": "§4 主表 1，1-shot 行",
+      "quote": "linear probing attains 48.6 mIoU in the 1-shot setting",
+      "used_in": "主要结果"
+    },
+    {
+      "value": "单张 24GB GPU 上训练 3.5 小时",
+      "where": "§5.2 训练成本",
+      "quote": "3.5 hours on a single 24GB GPU",
+      "used_in": "主要结果"
+    }
+  ]
+}
