@@ -1,5 +1,7 @@
 # Flower Skills
 
+[![validate](https://github.com/rushgit/flower-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/rushgit/flower-skill/actions/workflows/validate.yml)
+
 一个持续整理、打磨并开源的实用 AI Skills 集合。
 
 这个仓库收录我在实际工作中开发和使用的 Skill。每个 Skill 都尽量提供完整的工作流、参考资料、可复用模板与验证脚本，让复杂任务不只“能完成”，也能稳定地产出质量可靠的结果。
@@ -143,4 +145,4 @@ Codex / OpenCode：
 
 ## 反馈与贡献
 
-欢迎通过 Issue 反馈使用问题、提出改进建议，或分享适合沉淀为 Skill 的重复工作流。提交改动前，请确保 Skill 的说明、参考资料、脚本和示例保持自包含，并避免加入与执行无关的辅助文档。
+欢迎通过 Issue 反馈使用问题、提出改进建议，或分享适合沉淀为 Skill 的重复工作流；贡献流程与本地检查命令见 [CONTRIBUTING.md](./CONTRIBUTING.md)。提交改动前，请确保 Skill 的说明、参考资料、脚本和示例保持自包含，并避免加入与执行无关的辅助文档。

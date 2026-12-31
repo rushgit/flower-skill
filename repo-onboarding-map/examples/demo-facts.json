@@ -1,0 +1,311 @@
+{
+  "schema": "repo-onboarding-map/v1",
+  "generated_at": "2026-12-31",
+  "repo": {
+    "name": "flower-skill",
+    "path": "/Users/rush/Workspace/OpenSource/flower-skill",
+    "remote_url": "https://github.com/rushgit/flower-skill",
+    "commit": "112e3e01e239ef150231590c9c4adff27137e639",
+    "short_commit": "112e3e01e239",
+    "branch": "main",
+    "last_commit_date": "2026-07-20",
+    "license": "MIT",
+    "primary_language": "HTML",
+    "languages": [
+      {
+        "name": "HTML",
+        "files": 8,
+        "share": 0.4
+      },
+      {
+        "name": "Python",
+        "files": 7,
+        "share": 0.35
+      },
+      {
+        "name": "CSS",
+        "files": 4,
+        "share": 0.2
+      },
+      {
+        "name": "JavaScript",
+        "files": 1,
+        "share": 0.05
+      }
+    ],
+    "file_count": 55,
+    "top_level": [
+      ".workbuddy/",
+      "LICENSE",
+      "README.md",
+      "distill-one-pager/",
+      "express-onboarding-map.md",
+      "express.facts.json",
+      "paper-card/",
+      "repo-onboarding-map/",
+      "分析 flower-skill 申请 codex pro.miora",
+      "制作论文精读卡片.miora"
+    ],
+    "directories": [
+      {
+        "path": ".workbuddy",
+        "files": 1
+      },
+      {
+        "path": "distill-one-pager",
+        "files": 19
+      },
+      {
+        "path": "paper-card",
+        "files": 16
+      },
+      {
+        "path": "repo-onboarding-map",
+        "files": 13
+      }
+    ]
+  },
+  "manifests": [],
+  "package_json": {},
+  "pyproject": {},
+  "make_targets": [],
+  "commands": [
+    "python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --png <card.png>",
+    "python3 repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json",
+    "python3 repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json [--png <map.png>]",
+    "mkdir -p \"$HOME/.claude/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.claude/skills/\"",
+    "mkdir -p \"$HOME/.config/opencode/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.config/opencode/skills/\"",
+    "mkdir -p \"$HOME/.agents/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.agents/skills/\"",
+    "node distill-one-pager/scripts/export_phosphor_icons.mjs",
+    "python3 distill-one-pager/scripts/render_onepager.py",
+    "python3 distill-one-pager/scripts/validate_onepager.py",
+    "python3 paper-card/scripts/render_onepager.py",
+    "python3 paper-card/scripts/validate_paper_card.py",
+    "python3 repo-onboarding-map/scripts/analyze_repo.py",
+    "python3 repo-onboarding-map/scripts/render_onepager.py",
+    "python3 repo-onboarding-map/scripts/validate_repo_map.py"
+  ],
+  "readme_commands": [
+    "python3 paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --png <card.png>",
+    "python3 repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json",
+    "python3 repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json [--png <map.png>]",
+    "mkdir -p \"$HOME/.claude/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.claude/skills/\"",
+    "mkdir -p \"$HOME/.config/opencode/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.config/opencode/skills/\"",
+    "mkdir -p \"$HOME/.agents/skills\" && cp -R distill-one-pager paper-card repo-onboarding-map \"$HOME/.agents/skills/\""
+  ],
+  "script_entries": [
+    "distill-one-pager/scripts/export_phosphor_icons.mjs",
+    "distill-one-pager/scripts/render_onepager.py",
+    "distill-one-pager/scripts/validate_onepager.py",
+    "paper-card/scripts/render_onepager.py",
+    "paper-card/scripts/validate_paper_card.py",
+    "repo-onboarding-map/scripts/analyze_repo.py",
+    "repo-onboarding-map/scripts/render_onepager.py",
+    "repo-onboarding-map/scripts/validate_repo_map.py"
+  ],
+  "entry_points": [
+    "distill-one-pager/scripts/export_phosphor_icons.mjs",
+    "distill-one-pager/scripts/render_onepager.py",
+    "distill-one-pager/scripts/validate_onepager.py",
+    "paper-card/scripts/render_onepager.py",
+    "paper-card/scripts/validate_paper_card.py",
+    "repo-onboarding-map/scripts/analyze_repo.py",
+    "repo-onboarding-map/scripts/render_onepager.py",
+    "repo-onboarding-map/scripts/validate_repo_map.py"
+  ],
+  "tests": {
+    "files": [],
+    "count": 0,
+    "frameworks": []
+  },
+  "ci": [],
+  "docs": [
+    "LICENSE",
+    "README.md"
+  ],
+  "hot_files": [
+    {
+      "path": "distill-one-pager/SKILL.md",
+      "changes": 3
+    },
+    {
+      "path": "distill-one-pager/references/quality-gates.md",
+      "changes": 3
+    },
+    {
+      "path": "distill-one-pager/agents/openai.yaml",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/examples/THIRD_PARTY_NOTICES.md",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/examples/policy-analysis-reference.jpg",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/templates/a4-portrait.html",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/templates/mobile-9x16.html",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/templates/policy-analysis-2x3.html",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/assets/templates/portrait-2x3.html",
+      "changes": 2
+    },
+    {
+      "path": "distill-one-pager/references/excellent-work-method-case.md",
+      "changes": 2
+    }
+  ],
+  "window_days": 365,
+  "window_commits": 4,
+  "todos": [],
+  "todo_count": 0,
+  "paths": [
+    ".workbuddy",
+    ".workbuddy/memory",
+    ".workbuddy/memory/2026-12-31.md",
+    "LICENSE",
+    "README.md",
+    "distill-one-pager",
+    "distill-one-pager/SKILL.md",
+    "distill-one-pager/agents",
+    "distill-one-pager/agents/openai.yaml",
+    "distill-one-pager/assets",
+    "distill-one-pager/assets/examples",
+    "distill-one-pager/assets/examples/THIRD_PARTY_NOTICES.md",
+    "distill-one-pager/assets/examples/policy-analysis-reference.jpg",
+    "distill-one-pager/assets/templates",
+    "distill-one-pager/assets/templates/a4-portrait.html",
+    "distill-one-pager/assets/templates/mobile-9x16.html",
+    "distill-one-pager/assets/templates/onepager.css",
+    "distill-one-pager/assets/templates/policy-analysis-2x3.html",
+    "distill-one-pager/assets/templates/portrait-2x3.html",
+    "distill-one-pager/references",
+    "distill-one-pager/references/content-model.md",
+    "distill-one-pager/references/deterministic-rendering.md",
+    "distill-one-pager/references/example-work-method-one-page.md",
+    "distill-one-pager/references/example-work-method-source.md",
+    "distill-one-pager/references/excellent-work-method-case.md",
+    "distill-one-pager/references/layout-selection.md",
+    "distill-one-pager/references/quality-gates.md",
+    "distill-one-pager/scripts",
+    "distill-one-pager/scripts/export_phosphor_icons.mjs",
+    "distill-one-pager/scripts/render_onepager.py",
+    "distill-one-pager/scripts/validate_onepager.py",
+    "express-onboarding-map.md",
+    "express.facts.json",
+    "paper-card",
+    "paper-card/SKILL.md",
+    "paper-card/agents",
+    "paper-card/agents/openai.yaml",
+    "paper-card/assets",
+    "paper-card/assets/templates",
+    "paper-card/assets/templates/onepager.css",
+    "paper-card/assets/templates/portrait-2x3.html",
+    "paper-card/examples",
+    "paper-card/examples/demo-paper-card.md",
+    "paper-card/examples/demo-source.txt",
+    "paper-card/references",
+    "paper-card/references/card-anatomy.md",
+    "paper-card/references/quality-gates.md",
+    "paper-card/runs",
+    "paper-card/runs/attention-is-all-you-need",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.html",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.md",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.png",
+    "paper-card/runs/attention-is-all-you-need/onepager.css",
+    "paper-card/runs/attention-is-all-you-need/source.pdf",
+    "paper-card/runs/attention-is-all-you-need/source.txt",
+    "paper-card/scripts",
+    "paper-card/scripts/render_onepager.py",
+    "paper-card/scripts/validate_paper_card.py",
+    "repo-onboarding-map",
+    "repo-onboarding-map/SKILL.md",
+    "repo-onboarding-map/agents",
+    "repo-onboarding-map/agents/openai.yaml",
+    "repo-onboarding-map/assets",
+    "repo-onboarding-map/assets/templates",
+    "repo-onboarding-map/assets/templates/onepager.css",
+    "repo-onboarding-map/assets/templates/portrait-2x3.html",
+    "repo-onboarding-map/examples",
+    "repo-onboarding-map/examples/demo-onboarding-map.html",
+    "repo-onboarding-map/examples/demo-repo-map.md",
+    "repo-onboarding-map/examples/demo-repo-map.miora",
+    "repo-onboarding-map/examples/demo-repo-map.png",
+    "repo-onboarding-map/references",
+    "repo-onboarding-map/references/map-anatomy.md",
+    "repo-onboarding-map/references/quality-gates.md",
+    "repo-onboarding-map/scripts",
+    "repo-onboarding-map/scripts/analyze_repo.py",
+    "repo-onboarding-map/scripts/render_onepager.py",
+    "repo-onboarding-map/scripts/validate_repo_map.py",
+    "分析 flower-skill 申请 codex pro.miora",
+    "制作论文精读卡片.miora"
+  ],
+  "files": [
+    ".workbuddy/memory/2026-12-31.md",
+    "LICENSE",
+    "README.md",
+    "distill-one-pager/SKILL.md",
+    "distill-one-pager/agents/openai.yaml",
+    "distill-one-pager/assets/examples/THIRD_PARTY_NOTICES.md",
+    "distill-one-pager/assets/examples/policy-analysis-reference.jpg",
+    "distill-one-pager/assets/templates/a4-portrait.html",
+    "distill-one-pager/assets/templates/mobile-9x16.html",
+    "distill-one-pager/assets/templates/onepager.css",
+    "distill-one-pager/assets/templates/policy-analysis-2x3.html",
+    "distill-one-pager/assets/templates/portrait-2x3.html",
+    "distill-one-pager/references/content-model.md",
+    "distill-one-pager/references/deterministic-rendering.md",
+    "distill-one-pager/references/example-work-method-one-page.md",
+    "distill-one-pager/references/example-work-method-source.md",
+    "distill-one-pager/references/excellent-work-method-case.md",
+    "distill-one-pager/references/layout-selection.md",
+    "distill-one-pager/references/quality-gates.md",
+    "distill-one-pager/scripts/export_phosphor_icons.mjs",
+    "distill-one-pager/scripts/render_onepager.py",
+    "distill-one-pager/scripts/validate_onepager.py",
+    "express-onboarding-map.md",
+    "express.facts.json",
+    "paper-card/SKILL.md",
+    "paper-card/agents/openai.yaml",
+    "paper-card/assets/templates/onepager.css",
+    "paper-card/assets/templates/portrait-2x3.html",
+    "paper-card/examples/demo-paper-card.md",
+    "paper-card/examples/demo-source.txt",
+    "paper-card/references/card-anatomy.md",
+    "paper-card/references/quality-gates.md",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.html",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.md",
+    "paper-card/runs/attention-is-all-you-need/attention-is-all-you-need-paper-card.png",
+    "paper-card/runs/attention-is-all-you-need/onepager.css",
+    "paper-card/runs/attention-is-all-you-need/source.pdf",
+    "paper-card/runs/attention-is-all-you-need/source.txt",
+    "paper-card/scripts/render_onepager.py",
+    "paper-card/scripts/validate_paper_card.py",
+    "repo-onboarding-map/SKILL.md",
+    "repo-onboarding-map/agents/openai.yaml",
+    "repo-onboarding-map/assets/templates/onepager.css",
+    "repo-onboarding-map/assets/templates/portrait-2x3.html",
+    "repo-onboarding-map/examples/demo-onboarding-map.html",
+    "repo-onboarding-map/examples/demo-repo-map.md",
+    "repo-onboarding-map/examples/demo-repo-map.miora",
+    "repo-onboarding-map/examples/demo-repo-map.png",
+    "repo-onboarding-map/references/map-anatomy.md",
+    "repo-onboarding-map/references/quality-gates.md",
+    "repo-onboarding-map/scripts/analyze_repo.py",
+    "repo-onboarding-map/scripts/render_onepager.py",
+    "repo-onboarding-map/scripts/validate_repo_map.py",
+    "分析 flower-skill 申请 codex pro.miora",
+    "制作论文精读卡片.miora"
+  ]
+}

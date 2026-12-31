@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python scripts
+        run: python3 -m py_compile paper-card/scripts/*.py repo-onboarding-map/scripts/*.py distill-one-pager/scripts/*.py
+      - name: Validate paper-card demo
+        run: python3 paper-card/scripts/validate_paper_card.py paper-card/examples/demo-paper-card.md --source paper-card/examples/demo-source.txt
+      - name: Validate repo-onboarding-map demo
+        run: python3 repo-onboarding-map/scripts/validate_repo_map.py repo-onboarding-map/examples/demo-repo-map.md --facts repo-onboarding-map/examples/demo-facts.json
+      - name: Smoke-test repo analyzer
+        run: python3 repo-onboarding-map/scripts/analyze_repo.py . --days 365 --json /tmp/facts.json
