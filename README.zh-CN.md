@@ -94,11 +94,16 @@ npx skills add rushgit/flower-skill --skill paper-card -a codex
 npx skills add rushgit/flower-skill --skill paper-card -a claude-code
 ```
 
-npm 包发布后，也可以安装再同步（包名 `flower-skill`）：
+### 装之前先验一下
+
+每个 Skill 都带一份可运行的示例和校验脚本，不调模型也能在一分钟内验证“可回查”这件事：
 
 ```bash
-npm install flower-skill && npx skills sync -y
+python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
+python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
 ```
+
+两条都会打印 `PASS`。把示例卡片里的某个数字改掉，第一条就会失败，并指出是哪道门禁拦下的。
 
 ### 手动拷贝
 

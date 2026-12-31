@@ -86,11 +86,16 @@ npx skills add rushgit/flower-skill --skill paper-card -a codex
 npx skills add rushgit/flower-skill --skill paper-card -a claude-code
 ```
 
-Or once the npm package is published, install and sync it:
+### Try a Skill before installing
+
+Every Skill ships a runnable example plus its validator, so you can check the "verifiable" claim in about a minute without calling any model:
 
 ```bash
-npm install flower-skill && npx skills sync -y
+python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
+python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
 ```
+
+Both print `PASS`. Edit a number in the demo card and the first one fails with the exact gate that caught it.
 
 ### Manual copy
 
