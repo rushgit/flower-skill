@@ -5,8 +5,8 @@
     "name": "flower-skill",
     "path": "/Users/rush/Workspace/OpenSource/flower-skill",
     "remote_url": "https://github.com/rushgit/flower-skill",
-    "commit": "8111a373df02333011563e9dbd7a23c712f4aeef",
-    "short_commit": "8111a373df02",
+    "commit": "0f92b73e89c7d1557d2fb8d5d178b01dd3834f91",
+    "short_commit": "0f92b73e89c7",
     "branch": "main",
     "last_commit_date": "2026-12-31",
     "license": "MIT",
@@ -74,7 +74,8 @@
     "npx skills add rushgit/flower-skill",
     "npx skills add rushgit/flower-skill --skill paper-card -a codex",
     "npx skills add rushgit/flower-skill --skill paper-card -a claude-code",
-    "npm install flower-skill && npx skills sync -y",
+    "python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json",
+    "python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json",
     "mkdir -p \"$HOME/.claude/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.claude/skills/\"",
     "mkdir -p \"$HOME/.config/opencode/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.config/opencode/skills/\"",
     "mkdir -p \"$HOME/.agents/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.agents/skills/\"",
@@ -92,7 +93,8 @@
     "npx skills add rushgit/flower-skill",
     "npx skills add rushgit/flower-skill --skill paper-card -a codex",
     "npx skills add rushgit/flower-skill --skill paper-card -a claude-code",
-    "npm install flower-skill && npx skills sync -y",
+    "python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json",
+    "python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json",
     "mkdir -p \"$HOME/.claude/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.claude/skills/\"",
     "mkdir -p \"$HOME/.config/opencode/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.config/opencode/skills/\"",
     "mkdir -p \"$HOME/.agents/skills\" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map \"$HOME/.agents/skills/\""
@@ -129,6 +131,10 @@
   ],
   "hot_files": [
     {
+      "path": "README.md",
+      "changes": 6
+    },
+    {
       "path": "CHANGELOG.md",
       "changes": 5
     },
@@ -137,19 +143,19 @@
       "changes": 5
     },
     {
-      "path": "README.md",
-      "changes": 5
-    },
-    {
-      "path": "package.json",
-      "changes": 2
-    },
-    {
       "path": "skills/repo-onboarding-map/examples/demo-facts.json",
-      "changes": 2
+      "changes": 3
     },
     {
       "path": "skills/repo-onboarding-map/examples/demo-repo-map.md",
+      "changes": 3
+    },
+    {
+      "path": "README.zh-CN.md",
+      "changes": 2
+    },
+    {
+      "path": "package.json",
       "changes": 2
     },
     {
@@ -161,16 +167,12 @@
       "changes": 1
     },
     {
-      "path": "README.zh-CN.md",
-      "changes": 1
-    },
-    {
       "path": "skills.sh.json",
       "changes": 1
     }
   ],
   "window_days": 365,
-  "window_commits": 11,
+  "window_commits": 13,
   "todos": [],
   "todo_count": 0,
   "paths": [

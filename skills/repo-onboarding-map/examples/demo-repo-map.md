@@ -1,7 +1,7 @@
 # 上手地图：flower-skill
 
 - 仓库：https://github.com/rushgit/flower-skill
-- commit：8111a373df02
+- commit：0f92b73e89c7
 - 生成日期：2026-12-31
 - License：MIT
 - 主语言：Python
@@ -34,15 +34,15 @@ npx skills add rushgit/flower-skill
 
 ## 最近热点
 
-近 365 天共 11 次提交，改动集中在根目录文档与分发配置，最近的动作是补英文 README 与安装入口：
+近 365 天共 13 次提交，改动集中在根目录文档与分发配置，最近的动作是补英文 README 与首次运行自检：
 
 | 文件 | 改动次数 |
 | --- | --- |
+| `README.md` | 6 |
 | `CHANGELOG.md` | 5 |
 | `CONTRIBUTING.md` | 5 |
-| `README.md` | 5 |
+| `README.zh-CN.md` | 2 |
 | `package.json` | 2 |
-| `README.zh-CN.md` | 1 |
 
 ## 新手首个 PR 路线
 
