@@ -18,7 +18,7 @@
 
 ```bash
 python3 -m py_compile paper-card/scripts/*.py repo-onboarding-map/scripts/*.py distill-one-pager/scripts/*.py
-python3 paper-card/scripts/validate_paper_card.py paper-card/examples/demo-paper-card.md --source paper-card/examples/demo-source.txt
+python3 paper-card/scripts/validate_paper_card.py paper-card/examples/demo-paper-card.md --source paper-card/examples/demo-source.txt --claims paper-card/examples/demo-paper-card.claims.json
 python3 repo-onboarding-map/scripts/validate_repo_map.py repo-onboarding-map/examples/demo-repo-map.md --facts repo-onboarding-map/examples/demo-facts.json
 ```
 

@@ -6,14 +6,14 @@
 
 ### Added
 
-- `paper-card`：把论文转成八栏精读卡（Markdown）和 2:3 组会一页图（PNG），带数字回查、局限分标注与追问检查的校验脚本；
-- `repo-onboarding-map`：把代码仓库转成七栏上手地图、可选 2:3 架构图，附带 `analyze_repo.py` 事实采集与 `validate_repo_map.py` 回查校验；
-- GitHub Actions `validate` 工作流：编译脚本并运行 paper-card、repo-onboarding-map 的示例校验。
+- `paper-card`：把论文转成八栏精读卡（Markdown）与数字出处回查表（JSON），带数字回查、局限分标注与追问检查的校验脚本；
+- `repo-onboarding-map`：把代码仓库转成七栏上手地图与 facts.json 事实包，附带 `analyze_repo.py` 事实采集与 `validate_repo_map.py` 回查校验；
+- GitHub Actions `validate` 工作流：编译脚本，运行 paper-card 示例（含 claims 回查）、repo-onboarding-map 示例校验与分析器冒烟测试。
 
 ### Changed
 
 - README 收录三个 Skill，安装命令改为同时安装三个目录，补充显式调用与自然语言调用示例；
-- 三个 Skill 的 `render_onepager.py` 增加 `--no-sandbox`，以适配受限环境下的 Headless Chrome。
+- paper-card 与 repo-onboarding-map 采用纯文本 + 事实包交付，产物可回查、可被下一个 Agent 消费；
 
 ## [0.1.0] - 2026-07-20
 
