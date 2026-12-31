@@ -1,7 +1,7 @@
 # 上手地图：flower-skill
 
 - 仓库：https://github.com/rushgit/flower-skill
-- commit：68567dbd9bf0
+- commit：8111a373df02
 - 生成日期：2026-12-31
 - License：MIT
 - 主语言：Python
@@ -34,25 +34,25 @@ npx skills add rushgit/flower-skill
 
 ## 最近热点
 
-近 365 天共 9 次提交，改动集中在根目录文档与分发配置，最近的动作是把 Skill 搬进 `skills/` 并接上分发包：
+近 365 天共 11 次提交，改动集中在根目录文档与分发配置，最近的动作是补英文 README 与安装入口：
 
 | 文件 | 改动次数 |
 | --- | --- |
-| `README.md` | 4 |
-| `CHANGELOG.md` | 3 |
-| `CONTRIBUTING.md` | 3 |
-| `package.json` | 1 |
-| `skills.sh.json` | 1 |
+| `CHANGELOG.md` | 5 |
+| `CONTRIBUTING.md` | 5 |
+| `README.md` | 5 |
+| `package.json` | 2 |
+| `README.zh-CN.md` | 1 |
 
 ## 新手首个 PR 路线
 
 未检测到 TODO，下面从文档与校验链条入手，不编造待修缺陷。
 
-1. 读 `README.md` 的“如何使用”和 `CONTRIBUTING.md`，弄清 `skills/` 目录布局与分发约定。
+1. 读 `README.md`（英文主版本，中文见 `README.zh-CN.md`）的 Install 一节和 `CONTRIBUTING.md`，弄清 `skills/` 布局与分发约定。
 2. 照 `skills/repo-onboarding-map/references/quality-gates.md` 跑一遍示例校验，确认 `demo-repo-map.md` 与 `demo-facts.json` 能 PASS。
 3. 给 `skills/repo-onboarding-map/scripts/validate_repo_map.py` 的某条硬门禁补一个反向用例，写进同一份 quality-gates 的“反例”清单并注明预期报错。
 4. 用 `npx skills add rushgit/flower-skill` 实测一次安装，把目录或元数据上不顺的地方记成一条 issue。
 
 ## 维护者注记
 
-43 个文件里 35 个在 `skills/` 下，仓库自身测试文件 0 个，CI 只有 1 个工作流（跑 demo 校验加 `npm pack` 干跑）。热点前三全是根目录文档，说明最近在补申请材料而不是加 Skill。TODO 为 0，下一步的信号不在代码里，而在外部使用证据：安装量、issue 与 PR 评审。
+44 个文件里 35 个在 `skills/` 下，仓库自身测试文件 0 个，CI 只有 1 个工作流（跑 demo 校验加 `npm pack` 干跑）。热点前三全是根目录文档，说明最近在补文档与分发入口而不是加 Skill。TODO 为 0，下一步的信号不在代码里，而在外部使用证据：安装量、issue 与 PR 评审。

@@ -5,8 +5,8 @@
     "name": "flower-skill",
     "path": "/Users/rush/Workspace/OpenSource/flower-skill",
     "remote_url": "https://github.com/rushgit/flower-skill",
-    "commit": "68567dbd9bf091ffcd64745b51f71b3356b18cdb",
-    "short_commit": "68567dbd9bf0",
+    "commit": "8111a373df02333011563e9dbd7a23c712f4aeef",
+    "short_commit": "8111a373df02",
     "branch": "main",
     "last_commit_date": "2026-12-31",
     "license": "MIT",
@@ -33,7 +33,7 @@
         "share": 0.091
       }
     ],
-    "file_count": 43,
+    "file_count": 44,
     "top_level": [
       ".github/",
       ".gitignore",
@@ -41,6 +41,7 @@
       "CONTRIBUTING.md",
       "LICENSE",
       "README.md",
+      "README.zh-CN.md",
       "package.json",
       "skills.sh.json",
       "skills/"
@@ -67,8 +68,8 @@
   "make_targets": [],
   "commands": [
     "npm install",
-    "python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json",
-    "python3 skills/repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json",
+    "python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <source.txt> --claims <slug>.claims.json",
+    "python3 skills/repo-onboarding-map/scripts/analyze_repo.py <repo_path_or_url> --days 90 --json facts.json",
     "python3 skills/repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json",
     "npx skills add rushgit/flower-skill",
     "npx skills add rushgit/flower-skill --skill paper-card -a codex",
@@ -85,8 +86,8 @@
     "python3 skills/repo-onboarding-map/scripts/validate_repo_map.py"
   ],
   "readme_commands": [
-    "python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json",
-    "python3 skills/repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json",
+    "python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <source.txt> --claims <slug>.claims.json",
+    "python3 skills/repo-onboarding-map/scripts/analyze_repo.py <repo_path_or_url> --days 90 --json facts.json",
     "python3 skills/repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json",
     "npx skills add rushgit/flower-skill",
     "npx skills add rushgit/flower-skill --skill paper-card -a codex",
@@ -128,48 +129,48 @@
   ],
   "hot_files": [
     {
-      "path": "README.md",
-      "changes": 4
-    },
-    {
       "path": "CHANGELOG.md",
-      "changes": 3
+      "changes": 5
     },
     {
       "path": "CONTRIBUTING.md",
-      "changes": 3
+      "changes": 5
+    },
+    {
+      "path": "README.md",
+      "changes": 5
+    },
+    {
+      "path": "package.json",
+      "changes": 2
+    },
+    {
+      "path": "skills/repo-onboarding-map/examples/demo-facts.json",
+      "changes": 2
+    },
+    {
+      "path": "skills/repo-onboarding-map/examples/demo-repo-map.md",
+      "changes": 2
+    },
+    {
+      "path": "skills/repo-onboarding-map/scripts/analyze_repo.py",
+      "changes": 2
     },
     {
       "path": "LICENSE",
       "changes": 1
     },
     {
-      "path": "package.json",
+      "path": "README.zh-CN.md",
       "changes": 1
     },
     {
       "path": "skills.sh.json",
       "changes": 1
-    },
-    {
-      "path": "skills/distill-one-pager/SKILL.md",
-      "changes": 1
-    },
-    {
-      "path": "skills/distill-one-pager/agents/openai.yaml",
-      "changes": 1
-    },
-    {
-      "path": "skills/distill-one-pager/assets/examples/THIRD_PARTY_NOTICES.md",
-      "changes": 1
-    },
-    {
-      "path": "skills/distill-one-pager/assets/examples/policy-analysis-reference.jpg",
-      "changes": 1
     }
   ],
   "window_days": 365,
-  "window_commits": 9,
+  "window_commits": 11,
   "todos": [],
   "todo_count": 0,
   "paths": [
@@ -181,6 +182,7 @@
     "CONTRIBUTING.md",
     "LICENSE",
     "README.md",
+    "README.zh-CN.md",
     "package.json",
     "skills",
     "skills.sh.json",
@@ -244,6 +246,7 @@
     "CONTRIBUTING.md",
     "LICENSE",
     "README.md",
+    "README.zh-CN.md",
     "package.json",
     "skills.sh.json",
     "skills/distill-one-pager/SKILL.md",
