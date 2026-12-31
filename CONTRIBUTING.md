@@ -29,4 +29,5 @@ PR 描述里请写清：解决什么问题、改了哪些文件、上面命令�
 
 - Commit message 用祈使句说明改动，例如 `paper-card: tighten evidence chain checks`；
 - 一个 PR 只做一件事；新增 Skill 请同时更新 `README.md` 的 Skills 表格与 `CHANGELOG.md`；
+- `README.md` 为英文主版本，`README.zh-CN.md` 为中文版，改安装步骤或表格时两边同步；
 - 不要提交 `outputs/`、`runs/` 或 `.workbuddy/` 下的运行产物，也不要提交 `__pycache__/`。

@@ -2,6 +2,13 @@
 
 本项目的重要变更记录在此。格式参考 Keep a Changelog，版本号遵循语义化版本。
 
+## [Unreleased]
+
+### Added
+
+- English `README.md` as the primary README, with the previous Chinese version kept at `README.zh-CN.md` and a language switcher in both;
+- Repository homepage now points at the skills.sh listing, and `rushgit/rushgit` carries a profile README.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

@@ -1,106 +1,100 @@
 # Flower Skills
 
+English | [简体中文](./README.zh-CN.md)
+
 [![validate](https://github.com/rushgit/flower-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/rushgit/flower-skill/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-一个持续整理、打磨并开源的实用 AI Skills 集合。
+A growing collection of practical AI Skills I build and use at work, released as open source.
 
-这个仓库收录我在实际工作中开发和使用的 Skill。每个 Skill 都尽量提供完整的工作流、参考资料、可复用模板与验证脚本，让复杂任务不只“能完成”，也能稳定地产出质量可靠的结果。
-
-
+Each Skill ships a complete workflow, reference material, reusable templates and a validation script, so that a hard task is not merely "done" but done in a way that can be checked and handed to the next agent.
 
 ## Skills
 
-| Skill | 用途 | 输入 | 输出 |
+| Skill | What it does | Input | Output |
 | --- | --- | --- | --- |
-| [`distill-one-pager`](./skills/distill-one-pager/) | 将复杂长文提炼为一页纸文本和一张信息图 | URL、PDF、DOCX、Markdown、TXT 或长段文本 | 一页纸 Markdown 母稿 + 高密度 PNG |
-| [`paper-card`](./skills/paper-card/) | 将论文精读为八栏精读卡与数字出处回查表 | 论文 PDF、arXiv/DOI 链接或长文本 | 八栏 Markdown 精读卡 + claims.json 回查表 |
-| [`repo-onboarding-map`](./skills/repo-onboarding-map/) | 将代码仓库转成可核验的上手地图与首个 PR 路线 | 公开 GitHub URL 或本地仓库路径 | 七栏 Markdown 上手地图 + facts.json 事实包 |
+| [`distill-one-pager`](./skills/distill-one-pager/) | Distills a long document into a one-page text brief and a dense infographic | URL, PDF, DOCX, Markdown, TXT or pasted text | One-page Markdown master copy + high-density PNG |
+| [`paper-card`](./skills/paper-card/) | Reads a paper into an eight-section critical card with a citation ledger | Paper PDF, arXiv/DOI link or long text | Eight-section Markdown card + `claims.json` lookup table |
+| [`repo-onboarding-map`](./skills/repo-onboarding-map/) | Turns a code repository into a verifiable onboarding map and a first-PR plan | Public GitHub URL or local repository path | Seven-section Markdown map + `facts.json` fact pack |
 
-后续新增的 Skill 会继续收录在这里。
-
-三个 Skill 的分野不是输入不同，而是**读者看完之后要做什么**：`distill-one-pager` 是传播型，下游动作是转发与投屏，所以 PNG 就是产品；`paper-card` 是判读型，`repo-onboarding-map` 是执行型，下游动作是翻回原文、粘贴命令、点开路径，所以产物必须可回查、可复制、可被下一个 Agent 消费——**这两个不产出图片**。若确需展示，只提供 Markdown 大纲／Mermaid 拓扑这样的文本派生层。
-
-
+What separates the three is not the input but **what the reader is supposed to do afterwards**. `distill-one-pager` is for sharing: the downstream action is forwarding or presenting, so the PNG is the product. `paper-card` is for judging, and `repo-onboarding-map` is for acting: the downstream action is flipping back to the source, pasting a command or clicking a path, so their deliverables must be traceable, copyable and consumable by another agent — **neither of them produces images**. If a visual is explicitly requested, they emit a text layer (Markdown outline or Mermaid diagram) instead.
 
 ## distill-one-pager
 
-`distill-one-pager` 面向需要快速理解和传播复杂材料的场景。它不只是缩短原文，而是先梳理事实、结论、条件、风险与逻辑关系，再生成两个事实一致的交付物：
+`distill-one-pager` is for reading and forwarding complex material quickly. It does not merely shorten the text: it first separates facts, conclusions, conditions, risks and their logical links, then produces two deliverables that stay consistent with each other:
 
-- `<主题>-one-page.md`：结构完整、可追溯的一页纸文本母稿；
-- `<主题>-one-page.png`：适合浏览和分享的高密度竖版信息图。
+- `<topic>-one-page.md`: a structured, traceable one-page master copy;
+- `<topic>-one-page.png`: a dense portrait infographic for scanning and sharing.
 
-### 主要特点
+### Highlights
 
-- **双交付物**：同时生成 Markdown 文字版和 PNG 图片版；
-- **事实一致**：两个版本中的数字、日期、对象、条件、结论和风险保持一致；
-- **内容驱动版式**：根据材料选择流程、判断链、对比矩阵、层级关系或混合布局，而不是机械套用固定卡片；
-- **保留关键边界**：避免在压缩过程中丢失否定、例外、适用范围和风险；
-- **多种竖版画布**：支持 2:3、9:16 和 A4 竖版，按用途原生排版；
-- **自动检查 + 视觉复核**：检查尺寸、溢出、关键内容覆盖和两个版本的一致性。
+- **Two consistent deliverables**: Markdown and PNG versions carry the same numbers, dates, actors, conditions, conclusions and risks;
+- **Content-driven layout**: picks a flow, decision chain, comparison matrix, hierarchy or a mix based on the material instead of stamping a fixed card template;
+- **Boundaries preserved**: negations, exceptions, scope limits and risks survive compression;
+- **Multiple portrait canvases**: 2:3, 9:16 and A4 portrait, laid out natively for their purpose;
+- **Automated checks + visual review**: verifies size, overflow, key-content coverage and cross-version consistency.
 
-### 质量参考示例
+### Reference example
 
-以《毛选》第4卷《党委会的工作方法》为例：
+Using "Methods of Work of Party Committees" (Selected Works of Mao Zedong, Vol. IV) as the source:
 
-![《党委会的工作方法》一页纸质量参考示例](./skills/distill-one-pager/assets/examples/policy-analysis-reference.jpg)
-
-
+![Reference one-pager: Methods of Work of Party Committees](./skills/distill-one-pager/assets/examples/policy-analysis-reference.jpg)
 
 ## paper-card
 
-`paper-card` 把一篇论文变成一份**八栏精读卡**和一份**事实回查表**。它服务的读者任务是：判断这篇论文该不该信、值不值得复现，被质疑时能立刻翻回原文，而不是转发一张图。
+`paper-card` turns a paper into an **eight-section critical card** plus a **fact ledger**. The reader's job is to decide whether to trust the paper and whether to reproduce it, and to jump back to the source when challenged — not to forward an image.
 
-- `<slug>-paper-card.md`：八栏主交付 —— 一句话 / 问题与动机 / 方法 / 数据与实验 / 主要结果 / 局限与边界 / 可复现性 / 三点追问；
-- `<slug>.claims.json`：把关键数字与专名钉回页码、小节、图表号，含 `value` / `where` / `used_in`。
+- `<slug>-paper-card.md`: the main deliverable — one-liner / problem & motivation / method / data & experiments / main results / limitations & boundaries / reproducibility / three follow-up questions;
+- `<slug>.claims.json`: pins every key number and proper name to a page, section or figure, with `value` / `where` / `used_in`.
 
-关键约束：卡片里的每个数字必须能在原文文本中回查，「主要结果」的每个数字必须在回查表里有出处；`局限与边界` 必须分开标注【作者自述】与【读者判断】；`三点追问` 禁止"可以进一步研究"这类空话。校验：
+Hard constraint: every number in the card must be found in the source text, and every number in "main results" must have an entry in the ledger. "Limitations & boundaries" must separate 【author's own】 from 【reviewer's judgment】, and "three follow-up questions" must not contain filler such as "further research is needed". Validate with:
 
 ```bash
-python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <原文.txt> --claims <slug>.claims.json
+python3 skills/paper-card/scripts/validate_paper_card.py <card.md> --source <source.txt> --claims <slug>.claims.json
 ```
 
-用户明确要投屏时，可把「主张带 → 证据链三列 → 最弱一环 + 三点追问」写成 Markdown 大纲或 Mermaid 流程图贴进幻灯片；这不是默认交付物，也不生成 PNG。
+When the user explicitly wants slides, the "claim → evidence chain → weakest link + questions" chain can be written as a Markdown outline or Mermaid diagram; that is not the default deliverable, and no PNG is produced.
 
 ## repo-onboarding-map
 
-`repo-onboarding-map` 把任意代码仓库变成一份**七栏上手地图**和一个**可二次消费的事实包**：一句话定位、模块地图、真实可跑的命令、入口与数据流、近期热点、3–5 步首个 PR 路线与维护者注记。它先采集事实再写作，避免"看起来合理"的路径、命令与改动次数。
+`repo-onboarding-map` turns any code repository into a **seven-section onboarding map** and a **reusable fact pack**: one-liner positioning, module map, commands that actually run, entry points and data flow, recent hot spots, a 3–5 step first-PR plan and maintainer notes. It collects facts before writing, so paths, commands and change counts are never "plausible-looking".
 
 ```bash
-# 1) 采集仓库事实（facts.json 是正式交付物，不只是校验器输入）
-python3 skills/repo-onboarding-map/scripts/analyze_repo.py <仓库路径或URL> --days 90 --json facts.json
+# 1) Collect repository facts (facts.json is a deliverable, not just validator input)
+python3 skills/repo-onboarding-map/scripts/analyze_repo.py <repo_path_or_url> --days 90 --json facts.json
 
-# 2) 校验地图
+# 2) Validate the map
 python3 skills/repo-onboarding-map/scripts/validate_repo_map.py <repo>-onboarding-map.md --facts facts.json
 ```
 
-关键约束：所有路径必须真实存在；所有命令必须能从前缀匹配到 facts.commands；热点改动次数必须与 facts 一致；有 TODO 时必须引用真实的 `路径:行号`。自带示例：[`skills/repo-onboarding-map/examples/demo-repo-map.md`](./skills/repo-onboarding-map/examples/demo-repo-map.md)。用户明确要贴 wiki / README 时，可在「入口与数据流」栏内嵌 Mermaid 拓扑；不生成 PNG。
+Hard constraints: every path must exist; every command must prefix-match `facts.commands`; hot-spot change counts must equal the facts; when TODOs exist the plan must cite a real `path:line`. Demo: [`skills/repo-onboarding-map/examples/demo-repo-map.md`](./skills/repo-onboarding-map/examples/demo-repo-map.md). When the user explicitly wants a wiki/README snippet, a Mermaid topology may be embedded inside the "entry points and data flow" section; no PNG is produced.
 
-## 如何使用
+## Install
 
-### 一条命令安装（推荐）
+### One command (recommended)
 
-通过 [skills.sh](https://skills.sh) 的 CLI 从本仓库安装全部 Skill：
+Install every Skill from this repository through the [skills.sh](https://skills.sh) CLI:
 
 ```bash
 npx skills add rushgit/flower-skill
 ```
 
-只装某一个、或指定目标工具：
+Install a single Skill, or target a specific agent:
 
 ```bash
 npx skills add rushgit/flower-skill --skill paper-card -a codex
 npx skills add rushgit/flower-skill --skill paper-card -a claude-code
 ```
 
-也可以通过 npm 安装后同步（包名 `flower-skill`）：
+Or once the npm package is published, install and sync it:
 
 ```bash
 npm install flower-skill && npx skills sync -y
 ```
 
-### 手动拷贝
+### Manual copy
 
-三个 Skill 都位于仓库的 `skills/` 目录下。克隆或下载本仓库后，在仓库根目录执行对应命令。
+All three Skills live under `skills/`. Clone or download this repository, then run the matching command from the repository root.
 
 **Claude Code**
 
@@ -120,52 +114,46 @@ mkdir -p "$HOME/.config/opencode/skills" && cp -R skills/distill-one-pager skill
 mkdir -p "$HOME/.agents/skills" && cp -R skills/distill-one-pager skills/paper-card skills/repo-onboarding-map "$HOME/.agents/skills/"
 ```
 
-如果安装后没有立即出现，请重新启动对应工具。
+Restart the agent if the Skills do not show up immediately.
 
-**或者直接把项目链接丢给** Claude Code / OpenCode / Codex
+**Or just hand the repository link to** Claude Code / OpenCode / Codex.
 
+## Usage
 
+### Explicit invocation
 
-## 使用
-
-### 显式调用
-
-Claude Code：
+Claude Code:
 
 ```text
-/distill-one-pager 将这份政策文件提炼为一页明白纸
-/paper-card 精读这篇论文并生成八栏精读卡
-/repo-onboarding-map 帮我梳理这个仓库并找出第一个可提 PR 的着手点
+/distill-one-pager turn this policy document into a one-page brief
+/paper-card read this paper into an eight-section critical card
+/repo-onboarding-map map this repository and find me a first PR to open
 ```
 
-Codex / OpenCode：
+Codex / OpenCode:
 
 ```text
-使用 $distill-one-pager 将这份政策文件提炼为一页明白纸
-使用 $paper-card 精读这篇论文并生成八栏精读卡
-使用 $repo-onboarding-map 梳理这个仓库，输出七栏上手地图
+Use $distill-one-pager to turn this policy document into a one-page brief
+Use $paper-card to read this paper into an eight-section critical card
+Use $repo-onboarding-map to map this repository into a seven-section onboarding map
 ```
 
+### Natural-language trigger
 
-
-### 自然语言触发
-
-也可以直接描述任务。请求与 Skill 的适用范围匹配时，Codex 可以自动选择它：
+You can also describe the task directly; Codex can pick the Skill when the request matches its scope:
 
 ```text
-把这份长文整理成一页纸文字版和一张适合分享的长图。
+Turn this long article into a one-page text brief and a shareable tall image.
 ```
 
-为了得到更贴合用途的结果，建议尽量说明：
+To get a result that fits the purpose, state where possible:
 
-- 材料或链接；
-- 目标读者；
-- 希望读者看完后完成的任务，例如理解机制、比较选项或执行方法；
-- 使用场景，例如手机阅读、社交媒体分享或 A4 打印；
-- 必须保留的内容或特别关注的风险。
+- the material or link;
+- the target reader;
+- what the reader should do afterwards — understand a mechanism, compare options, or follow steps;
+- the usage context — phone reading, social sharing or A4 printing;
+- content that must be preserved or risks to watch.
 
+## Feedback and contributing
 
-
-## 反馈与贡献
-
-欢迎通过 Issue 反馈使用问题、提出改进建议，或分享适合沉淀为 Skill 的重复工作流；贡献流程与本地检查命令见 [CONTRIBUTING.md](./CONTRIBUTING.md)。提交改动前，请确保 Skill 的说明、参考资料、脚本和示例保持自包含，并避免加入与执行无关的辅助文档。
+Issues for usage problems, improvement ideas or new Skill candidates are welcome. Contribution workflow and local checks are in [CONTRIBUTING.md](./CONTRIBUTING.md). Before submitting, keep every Skill's instructions, references, scripts and examples self-contained, and avoid adding auxiliary documents unrelated to execution.
