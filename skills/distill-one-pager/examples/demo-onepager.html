@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check the one-pager</title>
+  <link rel="stylesheet" href="../assets/templates/onepager.css">
+  <style>
+    .canvas[data-profile="portrait"] {
+      --body-size: 36px;
+      --small-size: 32px;
+      --section-size: 44px;
+    }
+    .module {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px 32px;
+    }
+    .module p {
+      line-height: 1.3;
+    }
+    .module .conclusion {
+      font-size: 32px;
+    }
+    .memory-box {
+      font-size: 28px;
+    }
+    .subtitle {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-profile="portrait">
+    <header class="header">
+      <div>
+        <div class="eyebrow">CI SMOKE TEST</div>
+        <h1>Check the one-pager</h1>
+        <p class="subtitle" data-body-copy>Validate the static files without replacing the delivered image.</p>
+      </div>
+      <div class="memory-box" data-body-copy>Markdown → HTML → PNG → QA</div>
+    </header>
+
+    <section class="content-grid" data-name="content-grid" style="grid-template-columns: 1fr">
+      <article class="module blue" data-name="dimensions">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="1">1</span>Check the committed PNG</h2>
+        <p data-body-copy>The portrait profile requires exactly 1200 × 1800 pixels. CI reads the delivered PNG dimensions, not a newly rendered deliverable.</p>
+        <div class="conclusion">Fail if the image size does not match the profile.</div>
+      </article>
+      <article class="module orange" data-name="content">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="2">2</span>Match the required phrases</h2>
+        <p data-body-copy>Every phrase listed in the HTML manifest must occur in both the Markdown and visible HTML. A missing phrase is a specific validation error.</p>
+        <div class="conclusion">Fail if content is missing from either format.</div>
+      </article>
+      <article class="module green" data-name="layout">
+        <h2 class="module-heading" data-no-runt><span class="number" data-global-step="3">3</span>Run Chrome for DOM checks</h2>
+        <p data-body-copy>Headless Chrome inspects the HTML canvas, overflow and typography diagnostics. The temporary QA screenshot is not the delivered image.</p>
+        <div class="conclusion">Fail if the DOM reports overflow or incorrect canvas dimensions.</div>
+      </article>
+    </section>
+    <footer class="footer">
+      <strong>Validate, don't replace.</strong>
+    </footer>
+  </main>
+
+  <script id="content-manifest" type="application/json">
+    {"required":["Check the committed PNG","Match the required phrases","Run Chrome for DOM checks","1200 × 1800 pixels"]}
+  </script>
+  <script>
+    function runDiagnostics() {
+      const root = document.documentElement;
+      const canvas = document.querySelector('.canvas');
+      const boxes = [...document.querySelectorAll('.canvas, .header, .content-grid, .module, .footer')];
+      const overflowing = boxes.filter(el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+      const textNodes = [...document.querySelectorAll('[data-body-copy], [data-body-copy] *, .module p, .module li')]
+        .filter(el => el.getClientRects().length > 0 && el.textContent.trim() && ![...el.children].some(child => child.textContent.trim()));
+      const sizes = textNodes.map(el => parseFloat(getComputedStyle(el).fontSize)).filter(Number.isFinite);
+      const atomics = [...document.querySelectorAll('[data-atomic], .atomic')];
+      const wrappedAtomics = atomics.filter(el => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const lines = new Set([...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => Math.round(rect.top)));
+        return lines.size > 1 || getComputedStyle(el).whiteSpace !== 'nowrap';
+      });
+      function lineLengths(el) {
+        const lines = new Map();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement?.closest('[data-global-step], .ico')) continue;
+          for (let i = 0; i < node.data.length; i += 1) {
+            if (/\s/.test(node.data[i])) continue;
+            const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1);
+            const rect = range.getBoundingClientRect(); if (!rect.width || !rect.height) continue;
+            const key = Math.round(rect.top); lines.set(key, (lines.get(key) || 0) + 1);
+          }
+        }
+        return [...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, count]) => count);
+      }
+      const runtLines = [...document.querySelectorAll('[data-no-runt]')].filter(el => {
+        const lengths = lineLengths(el); return lengths.length > 1 && lengths[lengths.length - 1] <= 1;
+      });
+      function hasDistortingTransform(el) {
+        for (let node = el; node && node !== canvas.parentElement; node = node.parentElement) {
+          const value = getComputedStyle(node).transform;
+          if (!value || value === 'none') continue;
+          const matrix = new DOMMatrixReadOnly(value);
+          const scaleX = Math.hypot(matrix.a, matrix.b);
+          const scaleY = Math.hypot(matrix.c, matrix.d);
+          const mirrored = matrix.a * matrix.d - matrix.b * matrix.c < 0;
+          if (Math.abs(scaleX - scaleY) > 0.01 || mirrored) return true;
+        }
+        return false;
+      }
+      const distortedText = [...document.querySelectorAll('h1, h2, h3, p, li, [data-body-copy], [data-no-runt], .conclusion, .section-chip')]
+        .filter(el => el.getClientRects().length > 0 && el.textContent.trim() && hasDistortingTransform(el));
+      const rect = canvas.getBoundingClientRect();
+      root.dataset.qaReady = 'true';
+      root.dataset.overflowCount = String(overflowing.length);
+      root.dataset.overflowList = overflowing.map(el => el.getAttribute('data-name') || el.className || el.tagName).join(' | ');
+      root.dataset.overflowMetrics = overflowing.map(el => `${el.getAttribute('data-name') || el.className || el.tagName}:${el.clientWidth}x${el.clientHeight}/${el.scrollWidth}x${el.scrollHeight}`).join(' | ');
+      root.dataset.minBodyFontPx = sizes.length ? String(Math.min(...sizes)) : '0';
+      root.dataset.atomicWrapCount = String(wrappedAtomics.length);
+      root.dataset.atomicWrapList = wrappedAtomics.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.runtLineCount = String(runtLines.length);
+      root.dataset.runtLineList = runtLines.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.distortedTextCount = String(distortedText.length);
+      root.dataset.distortedTextList = distortedText.map(el => el.textContent.trim().slice(0, 24)).join(' | ');
+      root.dataset.canvasWidth = String(Math.round(rect.width));
+      root.dataset.canvasHeight = String(Math.round(rect.height));
+    }
+    runDiagnostics();
+    window.addEventListener('load', runDiagnostics);
+  </script>
+</body>
+</html>

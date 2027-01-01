@@ -20,8 +20,11 @@
 python3 -m py_compile skills/paper-card/scripts/*.py skills/repo-onboarding-map/scripts/*.py skills/distill-one-pager/scripts/*.py
 python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
 python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
+python3 skills/distill-one-pager/scripts/validate_onepager.py --markdown skills/distill-one-pager/examples/demo-onepager.md --html skills/distill-one-pager/examples/demo-onepager.html --image skills/distill-one-pager/examples/demo-onepager.png --profile portrait
 npm pack --dry-run
 ```
+
+一页纸校验需要可用的 Chrome/Chromium（可通过环境变量 `ONEPAGER_BROWSER` 指定可执行文件路径）。CI 只校验已提交的静态 PNG，并启动无头浏览器检查 HTML；不会重新渲染或覆盖交付 PNG。
 
 PR 描述里请写清：解决什么问题、改了哪些文件、上面命令的输出结果。
 
