@@ -19,6 +19,14 @@ jobs:
         run: python3 skills/paper-card/scripts/validate_paper_card.py skills/paper-card/examples/demo-paper-card.md --source skills/paper-card/examples/demo-source.txt --claims skills/paper-card/examples/demo-paper-card.claims.json
       - name: Validate repo-onboarding-map demo
         run: python3 skills/repo-onboarding-map/scripts/validate_repo_map.py skills/repo-onboarding-map/examples/demo-repo-map.md --facts skills/repo-onboarding-map/examples/demo-facts.json
+      - name: Validate distill-one-pager demo
+        # The validator uses headless Chrome for DOM checks; it does not replace the committed PNG.
+        run: >-
+          python3 skills/distill-one-pager/scripts/validate_onepager.py
+          --markdown skills/distill-one-pager/examples/demo-onepager.md
+          --html skills/distill-one-pager/examples/demo-onepager.html
+          --image skills/distill-one-pager/examples/demo-onepager.png
+          --profile portrait
       - name: Smoke-test repo analyzer
         run: python3 skills/repo-onboarding-map/scripts/analyze_repo.py . --days 365 --json /tmp/facts.json
       - name: Check npm package contents
